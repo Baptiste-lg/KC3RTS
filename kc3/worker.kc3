@@ -4,8 +4,20 @@ require Buf
 require File
 require JSON
 require Map
-load!(__DIR__ + "/game.kc3")
-load!(__DIR__ + "/wire.kc3")
+
+# The pinned runtime caches expanded __DIR__ values in imported modules.
+# Resolve paths before loading game.kc3 so a relative CLI launch cannot leave
+# a cache whose nested imports depend on the next process's working directory.
+defmodule RTSLoader do
+  def cwd = cfn Str "file_pwd" (Result)
+  def absolute = fn (path) {
+    if Str.starts_with?(path, "/") do path
+    else RTSLoader.cwd() + "/" + path end
+  }
+end
+source_dir = RTSLoader.absolute(__DIR__)
+load!(source_dir + "/game.kc3")
+load!(source_dir + "/wire.kc3")
 
 defmodule RTS do
   def get = fn (map, key) { access(map, [key]) }

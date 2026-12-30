@@ -6,6 +6,56 @@ defmodule KC3RTS.Game.KC3WorkerTest do
 
   @moduletag skip: is_nil(System.get_env("KC3RTS_KC3S"))
 
+  @tag timeout: 120_000
+  test "relative CLI startup leaves caches usable by replays and the process adapter" do
+    root = Path.join(System.tmp_dir!(), "kc3rts-loader-#{System.unique_integer([:positive])}")
+    sources = Path.expand("../../../../kc3", __DIR__)
+    binary = System.fetch_env!("KC3RTS_KC3S") |> Path.expand()
+    File.mkdir_p!(Path.join(root, "kc3"))
+    on_exit(fn -> File.rm_rf!(root) end)
+
+    for source <- Path.wildcard(Path.join(sources, "*.kc3")) do
+      File.cp!(source, Path.join([root, "kc3", Path.basename(source)]))
+    end
+
+    payload = request(1, "new_match", 0) |> Map.put("seed", 1)
+
+    assert {output, 0} =
+             System.cmd(
+               "sh",
+               [
+                 "-c",
+                 ~s(printf '%s\\n' "$1" | "$2" --load "$3"),
+                 "kc3-probe",
+                 Jason.encode!(payload),
+                 binary,
+                 "kc3/worker.kc3"
+               ],
+               cd: root
+             )
+
+    assert %{"accepted" => true, "state" => opening} = Jason.decode!(output)
+    assert File.regular?(Path.join(root, "kc3/game.kc3c"))
+
+    replay = Path.join(root, "replay.kc3")
+
+    File.write!(replay, """
+    load!(#{inspect(Path.join(root, "kc3/game.kc3"))})
+    load!(#{inspect(Path.join(root, "kc3/wire.kc3"))})
+    puts(RTSWire.encode(RTSGame.new(1)))
+    exit(0)
+    """)
+
+    assert {replayed, 0} = System.cmd(binary, ["--load", replay])
+    assert canonical(Jason.decode!(replayed)) == canonical(opening)
+
+    {:ok, worker} =
+      KC3Worker.start_link(binary: binary, script: Path.join(root, "kc3/worker.kc3"))
+
+    on_exit(fn -> stop_if_running(worker) end)
+    assert {:ok, %{"accepted" => true, "state" => ^opening}} = KC3Worker.request(worker, payload)
+  end
+
   test "cached geography serialization preserves ticks and invalidates on resource changes" do
     path = Path.join(System.tmp_dir!(), "kc3rts-cache-#{System.unique_integer([:positive])}.kc3")
     wire = Path.expand("../../../../kc3/wire.kc3", __DIR__)

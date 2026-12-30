@@ -106,6 +106,14 @@ printf '%s\n' \
   | .toolchain/kc3/kc3s/kc3s --load kc3/worker.kc3
 ```
 
+The worker resolves its imports to absolute paths before loading them. The
+pinned KC3 runtime stores expanded `__DIR__` values in `.kc3c` caches; relative
+imports can otherwise fail when a later replay or adapter changes working
+directory. Direct replay scripts must also load `game.kc3` by absolute path.
+The loader regression starts with uncached sources, warms them through the
+relative CLI command, then checks a replay and the adapter from other working
+directories. Generated `.kc3c` files are local caches, not portable artifacts.
+
 The process contract is **fail closed**: timeout, malformed reply, oversized
 reply, or worker exit stops the adapter. The match cannot silently switch
 rules. The present spike does not restore state after a crash. Before routing

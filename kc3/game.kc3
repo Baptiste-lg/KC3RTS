@@ -1,4 +1,5 @@
 # Pure canonical simulation. No IO, process framing or test setup commands.
+# Import this file by absolute path: the pinned runtime caches __DIR__ values.
 load!(__DIR__ + "/map_generation.kc3")
 load!(__DIR__ + "/units.kc3")
 load!(__DIR__ + "/autonomy.kc3")
