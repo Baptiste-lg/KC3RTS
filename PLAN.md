@@ -1,6 +1,6 @@
 # KC3RTS implementation plan
 
-**Current handoff: read the 2026-09-29 audit and roadmap below.** The 2026-09-28
+**Current handoff: start with [the December 30 village record](docs/LIVING_WORLD_2026-12-30.md), then the audit and roadmap below.** The 2026-09-28
 slice and priorities immediately below are preserved as historical context; the
 new roadmap supersedes their order, especially the proposed storage-only KC3
 adapter. All proposed edits are confined to this repository.
@@ -756,3 +756,86 @@ work has been done.
   workers and stop after them. A coverage run had exposed a match tick trying
   to broadcast after the endpoint table disappeared during shutdown. The
   Phoenix browser smoke passed again after the supervisor order changed.
+
+### 2026-12-29 — settlement field desk and interaction reliability
+
+- Followed the documented earth/ink HUD direction and wrote
+  `docs/ART_DIRECTION.md` with the creative brief, palette/token rules and
+  source links. Replaced the overlapping glass cards with a resource strip,
+  contextual command desk, compact minimap and a responsive field guide.
+- Added real solo pause (including rejected commands and hidden tabs),
+  result/replay controls, idle selection, home/zoom buttons, touch orders,
+  construction and affordability feedback, quality/text-size settings,
+  keyboard/drag minimap controls, graphics recovery and reduced motion.
+- Fixed modifier-key camera drift, stuck input after blur and order submission
+  on pointer cancellation. New match seeds release the previous scene.
+- Browser checks: 61 tests, 94.46% statement coverage, lint and typecheck pass;
+  Pages builds and desktop browser smoke in normal/low quality pass. Layout
+  checks and real screenshots cover four viewports and two text sizes.
+  See `docs/IMPROVEMENTS_2026-12-29.md` for precise scope and environment limits.
+- Existing fixture parity and balance remain unchanged. The playable KC3
+  migration, overhead map/art, static pathfinding, active AI, multiplayer,
+  saved recovery and human acceptance are still open. No phase is declared
+  complete by this client-focused package. Server/KC3 suites require a fresh
+  run on their supported runtime; no deployment or GitHub CI run was performed.
+
+### 2026-12-29 continuation — KC3 opening geography and boundary checks
+
+- Built the pinned runtime from its own clean checkout and installed a local
+  Elixir/OTP toolchain for verification. Added KC3-owned enemy placement, ore,
+  forests and the reference seeded RNG. Six complete map fixtures now compare
+  every coordinate and resource across KC3, Elixir and TypeScript.
+- Ruleset 2 checks construction against that geography and preserves fractional
+  sites. Added a project JSON encoder because the pinned writer truncates
+  decimals and cannot encode lists. Cached unchanged resource JSON by value,
+  with an invalidation test. Browser protocol 3 and gameplay replays are unchanged.
+- Updated advisory-affected server dependencies; `mix hex.audit` is clean and
+  now a CI gate. Format, strict Credo, 44 KC3-enabled server tests (92.57% Elixir
+  coverage), browser lint/typecheck and 62 browser tests passed. Chromium smoke
+  against the updated Phoenix server passed recruitment, delivery and stop.
+- Added a runnable KC3 round-trip/startup/RSS benchmark. See
+  `docs/KC3_MAP_MIGRATION_2026-12-29.md` and `docs/PERFORMANCE.md` for measured
+  limits. KC3 gathering, delivery, movement, combat and outcome still need parity
+  before routing live Phoenix matches through this worker. Phase 1 remains open.
+  No remote CI run or deployment was performed.
+
+### 2026-12-30 continuation — KC3 canonical gameplay
+
+- Replaced the count-only worker state and automatic construction timer with
+  canonical villagers, buildings, cargo, orders and stockpile. Pure KC3 modules
+  now execute recruitment, unit steering, gathering/depletion/delivery, builder
+  travel/work, attack and victory. The persistent transport uses ruleset 3 and
+  the existing browser command shapes; older experimental rulesets are rejected.
+- Preserved the five existing golden results and added three shared replays
+  for cargo changes, live combat/frozen victory and interrupted construction
+  followed by delivery at a new center. All eight compare complete states
+  across KC3, Elixir and TypeScript, using six-decimal coordinate normalization.
+  Six opening maps and persistent gather/construction checkpoints also pass.
+- Format, strict Credo, 53 KC3-enabled server tests (93.53% Elixir coverage),
+  browser lint/typecheck and 62 browser tests passed. KC3 source coverage is
+  not measured by Elixir coverage. Added active-gatherer boundary measurements.
+- See `docs/KC3_GAME_MIGRATION_2026-12-30.md`. Phase 1 remains open: the playable
+  network authority is still Elixir. Profile active workloads, prove crash
+  recovery and process capacity, then integrate the KC3 worker with session,
+  revision, patch and scheduling code. Terrain/navigation, overhead art and
+  opponent AI remain later roadmap work. No deployment was performed.
+
+### 2026-12-30 continuation — overhead village and autonomous workers
+
+- Original overhead camera, seeded coast/sand/grass regions, matching minimap,
+  smaller scenery and four-direction villagers replace the diagonal view.
+  Real screenshots and interaction checks cover desktop, portrait and landscape.
+- Added optional **Auto work (L)** for all or selected workers: delivery first,
+  construction assistance, resource selection by need/distance/current workers.
+  Manual commands and Stop disable autonomy and preserve cargo. This is civilian
+  labor; opponent AI, population systems and terrain navigation remain open.
+- Browser protocol and KC3 ruleset move to 4. Ten complete replays now compare
+  KC3, Elixir and TypeScript. The new construction scenario exposed a floating
+  point arrival stall; all three engines share the tested 1e-8 tolerance.
+  The v3 fixture and the two changed legacy results are documented explicitly.
+- Local gates: 60 server/KC3 tests, 92.88% Elixir coverage; 67 browser tests,
+  94.35% statements; format, strict Credo, dependency audit, lint, typecheck,
+  both builds, KC3 CI probe, Phoenix smoke and low/normal Pages smoke pass.
+- See [the scope, reviewed fixtures and captures](docs/LIVING_WORLD_2026-12-30.md).
+  Live KC3 routing remains gated by performance and recovery. No complete phase
+  or full WorldBox-style civilization simulation is claimed.

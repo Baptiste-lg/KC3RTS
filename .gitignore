@@ -19,6 +19,9 @@ npm-debug.log*
 server/config/dev.local.exs
 .toolchain/
 
+# KC3 loader cache
+*.kc3c
+
 # Editors and OS files
 .DS_Store
 .idea/

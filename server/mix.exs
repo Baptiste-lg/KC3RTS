@@ -22,10 +22,10 @@ defmodule KC3RTS.MixProject do
 
   defp deps do
     [
-      {:bandit, "~> 1.6"},
+      {:bandit, "~> 1.16"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:jason, "~> 1.4"},
-      {:phoenix, "~> 1.8.0"}
+      {:phoenix, "~> 1.8.19"}
     ]
   end
 end

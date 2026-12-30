@@ -12,13 +12,14 @@ export type VillagerOrder =
   | { kind: "gather"; id: number }
   | { kind: "build"; id: number }
   | { kind: "attack"; id: number }
+  | { kind: "deliver"; id: number }
   | null;
 export interface Villager extends GroundPoint {
   id: number; hp: number; max_hp: number; attack_interval_ticks: number; cargo: number; cargo_kind: ResourceKind | null;
-  order: VillagerOrder;
+  autonomous: boolean; order: VillagerOrder;
 }
 export interface WorldSnapshot {
-  protocol_version: 3; seed: number; tick: number; map_radius: number; stockpile: Stockpile;
+  protocol_version: 4; seed: number; tick: number; map_radius: number; stockpile: Stockpile;
   resources: ResourceNode[]; buildings: Building[]; villagers: Villager[];
   outcome: "playing" | "victory" | "defeat";
 }
@@ -26,6 +27,7 @@ export type GameCommand =
   | { type: "spawn_villager"; building_id: number }
   | { type: "order"; villager_ids: number[]; order: Exclude<VillagerOrder, null> }
   | { type: "build"; villager_ids: number[]; x: number; z: number }
+  | { type: "autonomy"; villager_ids: number[]; enabled: boolean }
   | { type: "stop"; villager_ids: number[] };
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -40,13 +42,13 @@ const resource = (value: unknown): value is ResourceNode => record(value) && poi
 const building = (value: unknown): value is Building => record(value) && point(value) && positive(value.id) && (value.owner === "player" || value.owner === "enemy") && count(value.hp) && positive(value.max_hp) && value.hp <= value.max_hp && count(value.progress) && value.progress <= 100;
 const order = (value: unknown): value is VillagerOrder => value === null || (record(value) && (
   (value.kind === "move" && point(value)) ||
-  ((value.kind === "gather" || value.kind === "build" || value.kind === "attack") && positive(value.id))
+  ((value.kind === "gather" || value.kind === "build" || value.kind === "attack" || value.kind === "deliver") && positive(value.id))
 ));
-const villager = (value: unknown): value is Villager => record(value) && point(value) && positive(value.id) && count(value.hp) && positive(value.max_hp) && value.hp <= value.max_hp && positive(value.attack_interval_ticks) && value.attack_interval_ticks <= 100 && count(value.cargo) && (value.cargo_kind === null || kind(value.cargo_kind)) && order(value.order);
+const villager = (value: unknown): value is Villager => record(value) && point(value) && positive(value.id) && count(value.hp) && positive(value.max_hp) && value.hp <= value.max_hp && positive(value.attack_interval_ticks) && value.attack_interval_ticks <= 100 && count(value.cargo) && (value.cargo_kind === null || kind(value.cargo_kind)) && typeof value.autonomous === "boolean" && order(value.order);
 const uniqueIds = (values: { id: number }[]): boolean => new Set(values.map((item) => item.id)).size === values.length;
 
 export function parseSnapshot(value: unknown): WorldSnapshot | null {
-  if (!record(value) || value.protocol_version !== 3 || !positive(value.seed) || !count(value.tick) || !finite(value.map_radius) || value.map_radius <= 0) return null;
+  if (!record(value) || value.protocol_version !== 4 || !positive(value.seed) || !count(value.tick) || !finite(value.map_radius) || value.map_radius <= 0) return null;
   if (!stockpile(value.stockpile) || !Array.isArray(value.resources) || !value.resources.every(resource)) return null;
   if (!Array.isArray(value.buildings) || !value.buildings.every(building) || !Array.isArray(value.villagers) || !value.villagers.every(villager)) return null;
   if (value.outcome !== "playing" && value.outcome !== "victory" && value.outcome !== "defeat") return null;
@@ -58,7 +60,7 @@ export function parseSnapshot(value: unknown): WorldSnapshot | null {
     const current = unit.order;
     if (!current || current.kind === "move") return false;
     if (current.kind === "gather") return !resourceIds.has(current.id);
-    return buildings.get(current.id)?.owner !== (current.kind === "build" ? "player" : "enemy");
+    return buildings.get(current.id)?.owner !== (current.kind === "attack" ? "enemy" : "player");
   })) return null;
   return snapshot;
 }

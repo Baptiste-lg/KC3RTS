@@ -48,7 +48,9 @@ export function generateVillagerPixels(id: number, carrying: boolean, seed = 1, 
   pixel(0, 2, hair); rect(1, 2, 4, 3, skin);
   rect(0, 3, 4, 4, tunic); pixel(0, 3, shade(tunic, .7));
   pixel(1, 4, BOOT); pixel(3, 4, BOOT);
-  if (carrying) pixel(0, 3, BAG);
+  if (facing === "up") { rect(1, 2, 4, 3, hair); pixel(0, 2, hair); }
+  if (facing === "down") { pixel(0, 2, skin); pixel(3, 2, hair); }
+  if (carrying) pixel(facing === "up" ? 2 : 0, 3, BAG);
 
   return { width, height, data };
 }

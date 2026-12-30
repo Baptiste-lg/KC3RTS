@@ -1,0 +1,274 @@
+# Pure canonical simulation. No IO, process framing or test setup commands.
+load!(__DIR__ + "/map_generation.kc3")
+load!(__DIR__ + "/units.kc3")
+load!(__DIR__ + "/autonomy.kc3")
+
+defmodule RTSGame do
+  def get = fn (map, key) { access(map, [key]) }
+  def result = fn (state, accepted, reason) {
+    %{"state" => state, "accepted" => accepted, "reason" => reason}
+  }
+  def new = fn (seed) {
+    seed = seed mod 2147483646
+    if seed == 0 do seed = 1 end
+    geography = RTSMap.generate(seed)
+    center = %{"id" => 1, "owner" => "player", "x" => (F64) 0, "z" => (F64) 0,
+               "hp" => 350, "max_hp" => 350, "progress" => 100}
+    state = %{"protocol_version" => 4, "seed" => seed, "tick" => 0, "map_radius" => 52,
+              "stockpile" => %{"wood" => 30, "stone" => 15, "gold" => 20},
+              "resources" => RTSGame.get(geography, "resources"),
+              "buildings" => [center, RTSGame.get(geography, "enemy")], "villagers" => [],
+              "next_villager_id" => 1, "next_building_id" => 3, "outcome" => "playing"}
+    state = RTSUnits.spawn(state, center)
+    state = RTSUnits.spawn(state, center)
+    RTSUnits.spawn(state, center)
+  }
+  def stock = fn (state, kind, delta) {
+    stockpile = RTSGame.get(state, "stockpile")
+    stockpile = Map.put(stockpile, kind, RTSGame.get(stockpile, kind) + delta)
+    Map.put(state, "stockpile", stockpile)
+  }
+  def recruit = fn (state, command) {
+    center = RTSUnits.find(RTSGame.get(state, "buildings"), RTSGame.get(command, "building_id"))
+    stock = RTSGame.get(state, "stockpile")
+    if (! center) || RTSGame.get(center, "owner") != "player" ||
+       RTSGame.get(center, "hp") <= 0 || RTSGame.get(center, "progress") != 100 do
+      RTSGame.result(state, false, "invalid_building")
+    else
+      if RTSGame.get(stock, "wood") < 5 || RTSGame.get(stock, "gold") < 5 do
+        RTSGame.result(state, false, "insufficient_resources")
+      else
+        spawned = RTSUnits.spawn(state, center)
+        if spawned do
+          spawned = RTSGame.stock(spawned, "wood", -5)
+          RTSGame.result(RTSGame.stock(spawned, "gold", -5), true, void)
+        else RTSGame.result(state, false, "no_spawn_space") end
+      end
+    end
+  }
+  def selection = fn (state, ids) {
+    type(ids) == List && List.length(ids) > 0 && List.length(ids) <= 100 &&
+    List.length(List.unique(ids)) == List.length(ids) && List.all?(ids, fn (id) {
+      unit = RTSUnits.find(RTSGame.get(state, "villagers"), id)
+      id > 0 && unit && RTSGame.get(unit, "hp") > 0
+    })
+  }
+  def assign = fn (state, ids, order) {
+    units = List.map(RTSGame.get(state, "villagers"), fn (v) {
+      if List.has?(ids, RTSGame.get(v, "id")) do
+        v = Map.put(v, "autonomous", false)
+        Map.put(v, "order", order)
+      else v end
+    })
+    Map.put(state, "villagers", units)
+  }
+  def valid_order = fn (state, order) {
+    kind = RTSGame.get(order, "kind")
+    if kind == "move" do RTSUnits.inside(order, RTSGame.get(state, "map_radius")) else
+      if kind == "gather" do
+        resource = RTSUnits.find(RTSGame.get(state, "resources"), RTSGame.get(order, "id"))
+        resource && RTSGame.get(resource, "amount") > 0
+      else
+        building = RTSUnits.find(RTSGame.get(state, "buildings"), RTSGame.get(order, "id"))
+        building && ((kind == "build" && RTSGame.get(building, "owner") == "player" &&
+                      RTSGame.get(building, "progress") < 100) ||
+                     (kind == "attack" && RTSGame.get(building, "owner") == "enemy" &&
+                      RTSGame.get(building, "hp") > 0) ||
+                     (kind == "deliver" && RTSGame.get(building, "owner") == "player" &&
+                      RTSGame.get(building, "hp") > 0 && RTSGame.get(building, "progress") == 100))
+      end
+    end
+  }
+  def valid_site = fn (state, point) {
+    RTSUnits.inside(point, RTSGame.get(state, "map_radius")) &&
+    List.all?(RTSGame.get(state, "buildings"), fn (b) {
+      RTSGame.get(b, "hp") == 0 || RTSUnits.distance(point, b) >= 8
+    }) && List.all?(RTSGame.get(state, "resources"), fn (r) {
+      gap = if RTSGame.get(r, "kind") == "wood" do (F64) 5 else (F64) 7.5 end
+      RTSGame.get(r, "amount") == 0 || RTSUnits.distance(point, r) >= gap
+    })
+  }
+  def build = fn (state, command) {
+    stock = RTSGame.get(state, "stockpile")
+    if ! RTSGame.valid_site(state, command) do RTSGame.result(state, false, "invalid_location") else
+      if RTSGame.get(stock, "wood") < 25 || RTSGame.get(stock, "stone") < 15 do
+        RTSGame.result(state, false, "insufficient_resources")
+      else
+        id = RTSGame.get(state, "next_building_id")
+        building = %{"id" => id, "owner" => "player", "x" => RTSGame.get(command, "x"),
+                     "z" => RTSGame.get(command, "z"), "hp" => 1, "max_hp" => 350, "progress" => 0}
+        state = RTSGame.stock(state, "wood", -25)
+        state = RTSGame.stock(state, "stone", -15)
+        state = Map.put(state, "buildings", List.append_one(RTSGame.get(state, "buildings"), building))
+        state = Map.put(state, "next_building_id", id + 1)
+        state = RTSGame.assign(state, RTSGame.get(command, "villager_ids"), %{"kind" => "build", "id" => id})
+        RTSGame.result(state, true, void)
+      end
+    end
+  }
+  def command = fn (state, command) {
+    kind = RTSGame.get(command, "type")
+    ids = RTSGame.get(command, "villager_ids")
+    if RTSGame.get(state, "outcome") != "playing" do RTSGame.result(state, false, "game_over") else
+      if kind == "spawn_villager" do RTSGame.recruit(state, command) else
+        if kind != "order" && kind != "stop" && kind != "build" && kind != "autonomy" do
+          RTSGame.result(state, false, "invalid_command")
+        else
+          if ! RTSGame.selection(state, ids) do RTSGame.result(state, false, "invalid_selection") else
+            RTSGame.selected_command(state, command, kind, ids)
+          end
+        end
+      end
+    end
+  }
+  def selected_command = fn (state, command, kind, ids) {
+    if kind == "autonomy" do
+      units = List.map(RTSGame.get(state, "villagers"), fn (v) {
+        if List.has?(ids, RTSGame.get(v, "id")) do
+          v = Map.put(v, "autonomous", RTSGame.get(command, "enabled"))
+          Map.put(v, "order", void)
+        else v end
+      })
+      RTSGame.result(Map.put(state, "villagers", units), true, void)
+    else
+    if kind == "stop" do RTSGame.result(RTSGame.assign(state, ids, void), true, void) else
+      if kind == "build" do RTSGame.build(state, command) else
+        order = RTSGame.get(command, "order")
+        if RTSGame.get(order, "kind") == "move" &&
+           ! RTSUnits.inside(order, RTSGame.get(state, "map_radius")) do
+          RTSGame.result(state, false, "invalid_location")
+        else
+          if RTSGame.valid_order(state, order) do
+            RTSGame.result(RTSGame.assign(state, ids, order), true, void)
+          else RTSGame.result(state, false, "invalid_target") end
+        end
+      end
+    end
+    end
+  }
+  def nearest_center = fn (v, buildings) {
+    nearest = false
+    remaining = ^ buildings
+    while remaining != [] do
+      b = List.first(remaining)
+      if RTSGame.get(b, "owner") == "player" && RTSGame.get(b, "hp") > 0 &&
+         RTSGame.get(b, "progress") == 100 do
+        if ! nearest do nearest = ^ b else
+          if RTSUnits.distance(v, b) < RTSUnits.distance(v, nearest) do nearest = ^ b end
+        end
+      end
+      remaining = List.next(remaining)
+    end
+    nearest
+  }
+  def gather = fn (state, v, order, blockers) {
+    resources = RTSGame.get(state, "resources")
+    r = RTSUnits.find(resources, RTSGame.get(order, "id"))
+    cargo = RTSGame.get(v, "cargo")
+    if (! r) || (RTSGame.get(r, "amount") == 0 && cargo == 0) do
+      {state, Map.put(v, "order", void)}
+    else
+      if cargo >= 5 || RTSGame.get(r, "amount") == 0 ||
+         (cargo > 0 && RTSGame.get(v, "cargo_kind") != RTSGame.get(r, "kind")) do
+        RTSGame.deliver(state, v, r, blockers)
+      else
+        range = if RTSGame.get(r, "kind") == "wood" do (F64) 3 else (F64) 4.3 end
+        if RTSUnits.distance(v, r) > range + (F64) 0.01 do
+          {state, RTSUnits.move(v, r, range, blockers, RTSGame.get(state, "map_radius"))}
+        else
+          if (RTSGame.get(state, "tick") + RTSGame.get(v, "id")) mod 3 == 0 do
+            r = Map.put(r, "amount", RTSGame.get(r, "amount") - 1)
+            state = Map.put(state, "resources", RTSUnits.replace(resources, r))
+            v = Map.put(v, "cargo", cargo + 1)
+            v = Map.put(v, "cargo_kind", RTSGame.get(r, "kind"))
+          end
+          {state, v}
+        end
+      end
+    end
+  }
+  def deliver = fn (state, v, resource, blockers) {
+    center = RTSGame.nearest_center(v, RTSGame.get(state, "buildings"))
+    if ! center do {state, v} else
+      if RTSUnits.distance(v, center) > (F64) 3.50000001 do
+        {state, RTSUnits.move(v, center, (F64) 3.5, blockers, RTSGame.get(state, "map_radius"))}
+      else
+        state = RTSGame.stock(state, RTSGame.get(v, "cargo_kind"), RTSGame.get(v, "cargo"))
+        v = Map.put(v, "cargo", 0)
+        v = Map.put(v, "cargo_kind", void)
+        if RTSGame.get(resource, "amount") == 0 || RTSGame.get(v, "autonomous") do v = Map.put(v, "order", void) end
+        {state, v}
+      end
+    end
+  }
+  def work = fn (state, v, order, blockers) {
+    buildings = RTSGame.get(state, "buildings")
+    target = RTSUnits.find(buildings, RTSGame.get(order, "id"))
+    building = RTSGame.get(order, "kind") == "build"
+    if (! target) || RTSGame.get(target, "hp") == 0 ||
+       (building && RTSGame.get(target, "progress") == 100) do
+      {state, Map.put(v, "order", void)}
+    else
+      range = if building do (F64) 3.5 else (F64) 6 end
+      threshold = if building do range + (F64) 0.00000001 else range + (F64) 0.01 end
+      if RTSUnits.distance(v, target) > threshold do
+        {state, RTSUnits.move(v, target, range, blockers, RTSGame.get(state, "map_radius"))}
+      else
+        if building do
+          progress = RTSGame.get(target, "progress") + 1
+          target = Map.put(target, "progress", progress)
+          hp = (Sw) RTSUnits.floor((F64) RTSGame.get(target, "max_hp") * (F64) progress / (F64) 100 + (F64) 0.5)
+          target = Map.put(target, "hp", if hp < 1 do 1 else hp end)
+        else
+          if (RTSGame.get(state, "tick") + RTSGame.get(v, "id")) mod RTSGame.get(v, "attack_interval_ticks") == 0 do
+            hp = RTSGame.get(target, "hp") - 5
+            target = Map.put(target, "hp", if hp < 0 do 0 else hp end)
+          end
+        end
+        {Map.put(state, "buildings", RTSUnits.replace(buildings, target)), v}
+      end
+    end
+  }
+  def step_unit = fn (state, v) {
+    v = RTSAuto.assign(state, v)
+    order = RTSGame.get(v, "order")
+    if order == void do {state, v} else
+      blockers = RTSUnits.blockers(v, RTSGame.get(state, "villagers"))
+      kind = RTSGame.get(order, "kind")
+      if kind == "move" do
+        v = RTSUnits.move(v, order, (F64) 0, blockers, RTSGame.get(state, "map_radius"))
+        shared = List.find_if(blockers, fn (other) { RTSUnits.distance(other, order) < (F64) 0.9 })
+        distance = RTSUnits.distance(v, order)
+        if distance < (F64) 0.1 || (shared && distance <= (F64) 1.8) do v = Map.put(v, "order", void) end
+        {state, v}
+      else
+        if kind == "gather" do RTSGame.gather(state, v, order, blockers) else
+          if kind == "deliver" do
+            if RTSGame.get(v, "cargo") == 0 do {state, Map.put(v, "order", void)} else
+              RTSGame.deliver(state, v, %{"amount" => 0}, blockers)
+            end
+          else RTSGame.work(state, v, order, blockers) end
+        end
+      end
+    end
+  }
+  def tick = fn (state) {
+    if RTSGame.get(state, "outcome") != "playing" do state else
+      state = Map.put(state, "tick", RTSGame.get(state, "tick") + 1)
+      living = List.filter(RTSGame.get(state, "villagers"), fn (v) {
+        if RTSGame.get(v, "hp") > 0 do v else false end
+      })
+      state = Map.put(state, "villagers", living)
+      while living != [] do
+        {state, moved} = RTSGame.step_unit(state, List.first(living))
+        state = Map.put(state, "villagers", RTSUnits.replace(RTSGame.get(state, "villagers"), moved))
+        living = List.next(living)
+      end
+      enemy_alive = List.find_if(RTSGame.get(state, "buildings"), fn (b) {
+        RTSGame.get(b, "owner") == "enemy" && RTSGame.get(b, "hp") > 0
+      })
+      if ! enemy_alive do state = Map.put(state, "outcome", "victory") end
+      state
+    end
+  }
+end

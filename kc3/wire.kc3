@@ -1,0 +1,53 @@
+# The pinned JSON writer supports neither lists nor fractional numbers.
+# Extend only serialization here; keep upstream string escaping and integers.
+require JSON
+require List
+require Map
+
+defmodule RTSWire do
+  def map_encoder = fn (encoded_fields) {
+    fn (key, value) {
+      encoded = access(encoded_fields, [key])
+      if encoded != void do
+        JSON.to_str(key) + ":" + encoded
+      else
+        RTSWire.pair(key, value)
+      end
+    }
+  }
+  def encode_map = fn (value, encoded_fields) {
+    "{" + List.join(Map.map_to_list(value, RTSWire.map_encoder(encoded_fields)), ",") + "}"
+  }
+  # Cache by value, not tick or object identity: future gathering must invalidate it.
+  # Only JSON produced by this encoder can enter the pre-encoded fields.
+  def reply = fn (response, previous_resources, resources_json) {
+    state = access(response, ["state"])
+    resources = access(state, ["resources"])
+    if resources != previous_resources do
+      resources_json = RTSWire.encode(resources)
+    end
+    state_json = RTSWire.encode_map(state, %{"resources" => resources_json})
+    encoded = RTSWire.encode_map(response, %{"state" => state_json})
+    {encoded, resources, resources_json}
+  }
+  def pair = fn (key, value) {
+    JSON.to_str(key) + ":" + RTSWire.encode(value)
+  }
+  def encode = fn (value) {
+    value_type = type(value)
+    if value_type == Map do
+      "{" + List.join(Map.map_to_list(value, RTSWire.pair), ",") + "}"
+    else
+      if value_type == List do
+        "[" + List.join(List.map(value, RTSWire.encode), ",") + "]"
+      else
+        if value_type == F32 || value_type == F64 ||
+           value_type == F80 || value_type == F128 do
+          (Str) value
+        else
+          JSON.to_str(value)
+        end
+      end
+    end
+  }
+end

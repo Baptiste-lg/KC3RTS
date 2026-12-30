@@ -1,5 +1,6 @@
 defmodule KC3RTS.Game.World do
   @moduledoc "Deterministic RTS simulation. One tick is 100 ms."
+  alias KC3RTS.Game.Autonomy
   alias KC3RTS.Game.MapGenerator
   @mod 2_147_483_647
   @speed 0.55
@@ -109,7 +110,9 @@ defmodule KC3RTS.Game.World do
            world
            | villagers:
                Enum.map(world.villagers, fn v ->
-                 if MapSet.member?(chosen, v.id), do: %{v | order: order}, else: v
+                 if MapSet.member?(chosen, v.id),
+                   do: %{v | order: order, autonomous: false},
+                   else: v
                end)
          }}
     end
@@ -125,9 +128,20 @@ defmodule KC3RTS.Game.World do
          world
          | villagers:
              Enum.map(world.villagers, fn v ->
-               if MapSet.member?(chosen, v.id), do: %{v | order: nil}, else: v
+               if MapSet.member?(chosen, v.id), do: %{v | order: nil, autonomous: false}, else: v
              end)
        }}
+    else
+      {:error, :invalid_selection}
+    end
+  end
+
+  def command(world, %{type: :autonomy, villager_ids: ids, enabled: enabled})
+      when is_list(ids) and length(ids) in 1..100 and is_boolean(enabled) do
+    chosen = MapSet.new(ids)
+
+    if valid_selection?(world, ids, chosen) do
+      {:ok, set_autonomy(world, chosen, enabled)}
     else
       {:error, :invalid_selection}
     end
@@ -147,10 +161,19 @@ defmodule KC3RTS.Game.World do
   end
 
   def command(_world, %{type: type, villager_ids: _ids})
-      when type in [:order, :stop, :build],
+      when type in [:order, :stop, :build, :autonomy],
       do: {:error, :invalid_selection}
 
   def command(_world, _command), do: {:error, :unknown_command}
+
+  defp set_autonomy(world, chosen, enabled) do
+    units =
+      Enum.map(world.villagers, fn v ->
+        if MapSet.member?(chosen, v.id), do: %{v | autonomous: enabled, order: nil}, else: v
+      end)
+
+    %{world | villagers: units}
+  end
 
   defp valid_selection?(world, ids, chosen) do
     Enum.all?(ids, &(is_integer(&1) and &1 > 0)) and
@@ -173,7 +196,9 @@ defmodule KC3RTS.Game.World do
 
     villagers =
       Enum.map(world.villagers, fn v ->
-        if MapSet.member?(chosen, v.id), do: %{v | order: {:build, id}}, else: v
+        if MapSet.member?(chosen, v.id),
+          do: %{v | order: {:build, id}, autonomous: false},
+          else: v
       end)
 
     %{
@@ -208,6 +233,16 @@ defmodule KC3RTS.Game.World do
         living,
         {[], world.resources, world.buildings, world.stockpile, positions, cells},
         fn v, {acc, resources, buildings, stockpile, positions, cells} ->
+          v =
+            Autonomy.assign(v, %{
+              world
+              | tick: tick,
+                resources: resources,
+                buildings: buildings,
+                stockpile: stockpile,
+                villagers: Map.values(positions)
+            })
+
           blockers = movement_blockers(v, positions, cells)
 
           {moved, resources, buildings, stockpile} =
@@ -242,6 +277,31 @@ defmodule KC3RTS.Game.World do
          _radius
        ),
        do: {v, resources, buildings, stockpile}
+
+  defp step_villager(
+         %{order: {:deliver, _id}} = v,
+         resources,
+         buildings,
+         stockpile,
+         _tick,
+         blockers,
+         radius
+       ) do
+    if v.cargo == 0 do
+      {%{v | order: nil}, resources, buildings, stockpile}
+    else
+      deliver_or_move(
+        v,
+        %{amount: 0},
+        nearest_center(v, buildings),
+        resources,
+        buildings,
+        stockpile,
+        blockers,
+        radius
+      )
+    end
+  end
 
   defp step_villager(
          %{order: {:move, point}} = v,
@@ -314,7 +374,7 @@ defmodule KC3RTS.Game.World do
       is_nil(building) or building.hp == 0 or building.progress == 100 ->
         {%{v | order: nil}, resources, buildings, stockpile}
 
-      distance(v, building) > 3.5 ->
+      distance(v, building) > 3.5 + 1.0e-8 ->
         {move(v, building, 3.5, blockers, radius), resources, buildings, stockpile}
 
       true ->
@@ -371,12 +431,12 @@ defmodule KC3RTS.Game.World do
       is_nil(center) ->
         {v, resources, buildings, stockpile}
 
-      distance(v, center) > 3.5 ->
+      distance(v, center) > 3.5 + 1.0e-8 ->
         {move(v, center, 3.5, blockers, radius), resources, buildings, stockpile}
 
       true ->
         stockpile = Map.update!(stockpile, v.cargo_kind, &(&1 + v.cargo))
-        order = if resource.amount == 0, do: nil, else: v.order
+        order = if resource.amount == 0 or v.autonomous, do: nil, else: v.order
         {%{v | cargo: 0, cargo_kind: nil, order: order}, resources, buildings, stockpile}
     end
   end
@@ -401,6 +461,13 @@ defmodule KC3RTS.Game.World do
 
   defp valid_order?(world, {:attack, id}),
     do: Enum.any?(world.buildings, &(&1.id == id and &1.owner == :enemy and &1.hp > 0))
+
+  defp valid_order?(world, {:deliver, id}),
+    do:
+      Enum.any?(
+        world.buildings,
+        &(&1.id == id and &1.owner == :player and &1.hp > 0 and &1.progress == 100)
+      )
 
   defp valid_order?(_world, _order), do: false
 
@@ -431,6 +498,7 @@ defmodule KC3RTS.Game.World do
         attack_interval_ticks: 6,
         cargo: 0,
         cargo_kind: nil,
+        autonomous: false,
         order: nil
       }
 

@@ -4,14 +4,14 @@ defmodule KC3RTS.Game.ParityFixture do
   alias KC3RTS.Game.World
 
   def scenarios_path, do: Path.expand("../../../fixtures/parity_scenarios.json", __DIR__)
-  def golden_path, do: Path.expand("../../../fixtures/parity_v3.json", __DIR__)
+  def golden_path, do: Path.expand("../../../fixtures/parity_v4.json", __DIR__)
 
   def scenarios do
     scenarios_path() |> File.read!() |> Jason.decode!() |> Map.fetch!("scenarios")
   end
 
   def replay(scenario) do
-    world = World.new(seed: scenario["seed"]) |> setup(Map.get(scenario, "setup", %{}))
+    world = initial(scenario)
 
     {world, results} =
       Enum.reduce(scenario["steps"], {world, []}, fn step, {current, results} ->
@@ -25,6 +25,10 @@ defmodule KC3RTS.Game.ParityFixture do
       "results" => Enum.reverse(results),
       "state" => canonical(world)
     }
+  end
+
+  def initial(scenario) do
+    World.new(seed: scenario["seed"]) |> setup(Map.get(scenario, "setup", %{}))
   end
 
   def canonical(world) do
@@ -87,6 +91,9 @@ defmodule KC3RTS.Game.ParityFixture do
   defp command(%{"type" => "stop", "villager_ids" => ids}),
     do: %{type: :stop, villager_ids: ids}
 
+  defp command(%{"type" => "autonomy", "villager_ids" => ids, "enabled" => enabled}),
+    do: %{type: :autonomy, villager_ids: ids, enabled: enabled}
+
   defp command(%{"type" => "build", "villager_ids" => ids, "x" => x, "z" => z}),
     do: %{type: :build, villager_ids: ids, x: x, z: z}
 
@@ -97,6 +104,7 @@ defmodule KC3RTS.Game.ParityFixture do
         %{"kind" => "gather", "id" => id} -> {:gather, id}
         %{"kind" => "build", "id" => id} -> {:build, id}
         %{"kind" => "attack", "id" => id} -> {:attack, id}
+        %{"kind" => "deliver", "id" => id} -> {:deliver, id}
       end
 
     %{type: :order, villager_ids: ids, order: parsed}

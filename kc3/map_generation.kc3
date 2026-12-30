@@ -1,0 +1,143 @@
+# Deterministic opening geography. Keep RNG draw order, F64 arithmetic and
+# one-decimal coordinates aligned with fixtures/maps_v1.json.
+require List
+require Map
+
+defmodule RTSMap do
+  def get = fn (map, key) { access(map, [key]) }
+  def floor = cfn F64 "floor" (F64)
+  def hypot = cfn F64 "hypot" (F64, F64)
+  def round = fn (value) {
+    RTSMap.floor((F64) value * (F64) 10 + (F64) 0.5) / (F64) 10
+  }
+  def distance = fn (a, b) {
+    RTSMap.hypot((F64) RTSMap.get(a, "x") - (F64) RTSMap.get(b, "x"),
+                 (F64) RTSMap.get(a, "z") - (F64) RTSMap.get(b, "z"))
+  }
+  def next = fn (seed, span) {
+    seed = (seed * 48271) mod 2147483647
+    value = RTSMap.round((F64) seed / (F64) 2147483647 *
+                         (F64) span * (F64) 2 - (F64) span)
+    {seed, value}
+  }
+  def point = fn (seed, span) {
+    {seed, x} = RTSMap.next(seed, span)
+    {seed, z} = RTSMap.next(seed, span)
+    {seed, %{"x" => x, "z" => z}}
+  }
+  def near_any = fn (point, objects, wood_gap, other_gap) {
+    # Native list iteration avoids copying every remaining tail in a KC3 loop.
+    List.find_if(objects, fn (object) {
+      gap = if RTSMap.get(object, "kind") == "wood" do wood_gap else other_gap end
+      RTSMap.distance(point, object) < gap
+    })
+  }
+  def resource = fn (resources, kind, point) {
+    amount = if kind == "wood" do 160 else
+      if kind == "stone" do 480 else 520 end
+    end
+    resource = Map.put(point, "id", List.length(resources) + 1)
+    resource = Map.put(resource, "kind", kind)
+    resource = Map.put(resource, "amount", amount)
+    resource = Map.put(resource, "initial_amount", amount)
+    List.append_one(resources, resource)
+  }
+  def enemy = fn (seed) {
+    point = %{"x" => (F64) 38, "z" => (F64) 38}
+    found = false
+    attempt = 0
+    while attempt < 100 && ! found do
+      {seed, candidate} = RTSMap.point(seed, 48)
+      if RTSMap.distance(candidate, %{"x" => 0, "z" => 0}) >= 34 do
+        point = ^ candidate
+        found = true
+      end
+      attempt = attempt + 1
+    end
+    enemy = Map.put(point, "id", 2)
+    enemy = Map.put(enemy, "owner", "enemy")
+    enemy = Map.put(enemy, "hp", 250)
+    enemy = Map.put(enemy, "max_hp", 250)
+    enemy = Map.put(enemy, "progress", 100)
+    {seed, enemy}
+  }
+  def ore = fn (seed, resources, enemy, kind, count) {
+    placed = 0
+    attempt = 0
+    while placed < count && attempt < 10000 do
+      {seed, point} = RTSMap.point(seed, 47)
+      if RTSMap.distance(point, %{"x" => 0, "z" => 0}) >= 11 &&
+         RTSMap.distance(point, enemy) >= 8 &&
+         ! RTSMap.near_any(point, resources, 8, 8) do
+        resources = RTSMap.resource(resources, kind, point)
+        placed = placed + 1
+      end
+      attempt = attempt + 1
+    end
+    # Never publish an incomplete starting economy if generation exhausts its budget.
+    if placed != count do abort() end
+    {seed, resources}
+  }
+  def center = fn (seed, enemy, centers, span, home_gap, enemy_gap, other_gap) {
+    point = void
+    found = false
+    attempt = 0
+    while attempt < 2000 && ! found do
+      {seed, point} = RTSMap.point(seed, span)
+      found = RTSMap.distance(point, %{"x" => 0, "z" => 0}) >= home_gap &&
+              RTSMap.distance(point, enemy) >= enemy_gap &&
+              ! RTSMap.near_any(point, centers, other_gap, other_gap)
+      attempt = attempt + 1
+    end
+    if ! found do abort() end
+    {seed, point}
+  }
+  def trees = fn (seed, resources, enemy, center, count, radius) {
+    placed = 0
+    attempt = 0
+    while placed < count && attempt < 20000 do
+      {seed, offset} = RTSMap.point(seed, radius)
+      if RTSMap.distance(offset, %{"x" => 0, "z" => 0}) <= radius do
+        point = %{"x" => RTSMap.round(RTSMap.get(center, "x") + RTSMap.get(offset, "x")),
+                  "z" => RTSMap.round(RTSMap.get(center, "z") + RTSMap.get(offset, "z"))}
+        x = RTSMap.get(point, "x")
+        z = RTSMap.get(point, "z")
+        if x >= -48 && x <= 48 && z >= -48 && z <= 48 &&
+           RTSMap.distance(point, %{"x" => 0, "z" => 0}) >= 9 &&
+           RTSMap.distance(point, enemy) >= 8 &&
+           ! RTSMap.near_any(point, resources, (F64) 2.3, (F64) 4.5) do
+          resources = RTSMap.resource(resources, "wood", point)
+          placed = placed + 1
+        end
+      end
+      attempt = attempt + 1
+    end
+    if placed != count do abort() end
+    {seed, resources}
+  }
+  def generate = fn (seed) {
+    {seed, enemy} = RTSMap.enemy(seed)
+    resources = RTSMap.resource([], "stone", %{"x" => (F64) 14, "z" => (F64) -12})
+    resources = RTSMap.resource(resources, "gold", %{"x" => (F64) -14, "z" => (F64) 12})
+    {seed, resources} = RTSMap.ore(seed, resources, enemy, "stone", 7)
+    {seed, resources} = RTSMap.ore(seed, resources, enemy, "gold", 5)
+    starter = %{"x" => (F64) 13, "z" => (F64) 13}
+    centers = [starter]
+    {seed, resources} = RTSMap.trees(seed, resources, enemy, starter, 8, (F64) 7.5)
+    index = 0
+    while index < 3 do
+      {seed, center} = RTSMap.center(seed, enemy, centers, 34, 24, 14, 21)
+      centers = List.append_one(centers, center)
+      {seed, resources} = RTSMap.trees(seed, resources, enemy, center, 22, (F64) 12.5)
+      index = index + 1
+    end
+    index = 0
+    while index < 5 do
+      {seed, center} = RTSMap.center(seed, enemy, centers, 40, 18, 11, 13)
+      centers = List.append_one(centers, center)
+      {seed, resources} = RTSMap.trees(seed, resources, enemy, center, 6, (F64) 6.5)
+      index = index + 1
+    end
+    %{"enemy" => enemy, "resources" => resources}
+  }
+end

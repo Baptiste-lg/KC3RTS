@@ -1,9 +1,7 @@
-export type UnitFacing = "left" | "right";
+export type UnitFacing = "left" | "right" | "up" | "down";
 
-// The fixed isometric camera looks down the (1, 1, 1) diagonal.
 export function facingFromMovement(dx: number, dz: number, previous: UnitFacing): UnitFacing {
   if (Math.hypot(dx, dz) < .01) return previous;
-  const screenX = dx - dz;
-  if (Math.abs(screenX) < Math.hypot(dx, dz) * .12) return previous;
-  return screenX > 0 ? "right" : "left";
+  if (Math.abs(dx) > Math.abs(dz)) return dx > 0 ? "right" : "left";
+  return dz > 0 ? "down" : "up";
 }

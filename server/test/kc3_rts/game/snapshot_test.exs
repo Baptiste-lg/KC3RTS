@@ -10,7 +10,7 @@ defmodule KC3RTS.Game.SnapshotTest do
              World.command(world, %{type: :order, villager_ids: [1], order: {:gather, node.id}})
 
     snapshot = Snapshot.from_world(world)
-    assert snapshot.protocol_version == 3
+    assert snapshot.protocol_version == 4
     assert hd(snapshot.resources).kind in ["wood", "stone", "gold"]
     assert hd(snapshot.villagers).order == %{kind: "gather", id: node.id}
     assert hd(snapshot.villagers).attack_interval_ticks == 6

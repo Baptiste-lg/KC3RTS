@@ -64,7 +64,7 @@ defmodule KC3RTS.Game.KC3Worker do
 
     reply =
       case Jason.decode(line) do
-        {:ok, %{"protocol_version" => 1, "ruleset_version" => 1, "request_id" => ^id} = data} ->
+        {:ok, %{"protocol_version" => 1, "ruleset_version" => 4, "request_id" => ^id} = data} ->
           {:ok, data}
 
         _ ->
@@ -136,7 +136,7 @@ defmodule KC3RTS.Game.KC3Worker do
 
   defp valid_envelope?(%{
          "protocol_version" => 1,
-         "ruleset_version" => 1,
+         "ruleset_version" => 4,
          "request_id" => id,
          "match_id" => match_id,
          "expected_revision" => revision,
@@ -166,11 +166,33 @@ defmodule KC3RTS.Game.KC3Worker do
   defp valid_command?(%{"type" => "spawn_villager", "building_id" => id}),
     do: is_integer(id) and id > 0
 
-  defp valid_command?(%{"type" => "build_center", "villager_id" => id, "x" => x, "z" => z}),
-    do: is_integer(id) and id > 0 and is_number(x) and is_number(z)
+  defp valid_command?(%{"type" => "build", "villager_ids" => ids, "x" => x, "z" => z}),
+    do: valid_ids?(ids) and is_number(x) and is_number(z)
 
-  defp valid_command?(%{"type" => type, "building_id" => id}) when is_binary(type),
-    do: byte_size(type) in 1..32 and is_integer(id) and id > 0
+  defp valid_command?(%{"type" => "stop", "villager_ids" => ids}), do: valid_ids?(ids)
+
+  defp valid_command?(%{"type" => "autonomy", "villager_ids" => ids, "enabled" => enabled}),
+    do: valid_ids?(ids) and is_boolean(enabled)
+
+  defp valid_command?(%{"type" => "order", "villager_ids" => ids, "order" => order}),
+    do: valid_ids?(ids) and valid_order?(order)
+
+  defp valid_command?(%{"type" => type, "building_id" => id})
+       when is_binary(type) and type not in ["order", "stop", "build", "autonomy"],
+       do: byte_size(type) in 1..32 and is_integer(id) and id > 0
 
   defp valid_command?(_), do: false
+
+  defp valid_ids?(ids) when is_list(ids),
+    do: length(ids) <= 100 and Enum.all?(ids, &(is_integer(&1) and &1 > 0))
+
+  defp valid_ids?(_), do: false
+
+  defp valid_order?(%{"kind" => "move", "x" => x, "z" => z}),
+    do: is_number(x) and is_number(z)
+
+  defp valid_order?(%{"kind" => kind, "id" => id}) when is_binary(kind) and kind != "move",
+    do: byte_size(kind) in 1..32 and is_integer(id) and id > 0
+
+  defp valid_order?(_), do: false
 end

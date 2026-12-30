@@ -1,0 +1,119 @@
+# Deterministic unit placement and local steering from the legacy replay rules.
+# This is unit spacing, not navigation around terrain or static objects.
+require List
+require Map
+
+defmodule RTSUnits do
+  def get = fn (map, key) { access(map, [key]) }
+  def sqrt = cfn F64 "sqrt" (F64)
+  def floor = cfn F64 "floor" (F64)
+  def abs = cfn F64 "fabs" (F64)
+  def distance = fn (a, b) {
+    dx = (F64) RTSUnits.get(a, "x") - (F64) RTSUnits.get(b, "x")
+    dz = (F64) RTSUnits.get(a, "z") - (F64) RTSUnits.get(b, "z")
+    RTSUnits.sqrt(dx * dx + dz * dz)
+  }
+  def inside = fn (point, radius) {
+    RTSUnits.abs((F64) RTSUnits.get(point, "x")) <= radius - 3 &&
+    RTSUnits.abs((F64) RTSUnits.get(point, "z")) <= radius - 3
+  }
+  def find = fn (items, id) {
+    # In the pinned runtime find_if returns the callback result.
+    List.find_if(items, fn (item) {
+      if RTSUnits.get(item, "id") == id do item else false end
+    })
+  }
+  def replace = fn (items, updated) {
+    List.map(items, fn (item) {
+      if RTSUnits.get(item, "id") == RTSUnits.get(updated, "id") do updated else item end
+    })
+  }
+  def free = fn (point, blockers, radius) {
+    RTSUnits.inside(point, radius) && List.all?(blockers, fn (v) {
+      dx = (F64) RTSUnits.get(point, "x") - (F64) RTSUnits.get(v, "x")
+      dz = (F64) RTSUnits.get(point, "z") - (F64) RTSUnits.get(v, "z")
+      RTSUnits.get(v, "hp") <= 0 ||
+        dx * dx + dz * dz >= (F64) 0.9 * (F64) 0.9 - (F64) 0.000000001
+    })
+  }
+  def directions = fn () {
+    d = (F64) 0.7071067811865476
+    [{(F64) 0, (F64) 1}, {d, d}, {(F64) 1, (F64) 0}, {d, ((F64) 0 - d)},
+     {(F64) 0, (F64) -1}, {((F64) 0 - d), ((F64) 0 - d)}, {(F64) -1, (F64) 0}, {((F64) 0 - d), d}]
+  }
+  def spawn = fn (state, center) {
+    point = false
+    slot = 0
+    directions = RTSUnits.directions()
+    while slot < 256 && ! point do
+      if directions == [] do directions = RTSUnits.directions() end
+      {dx, dz} = List.first(directions)
+      ring = (F64) 3.4 + RTSUnits.floor((F64) slot / (F64) 8) * (F64) 1.05
+      candidate = %{"x" => (F64) RTSUnits.get(center, "x") + dx * ring,
+                    "z" => (F64) RTSUnits.get(center, "z") + dz * ring}
+      if RTSUnits.free(candidate, RTSUnits.get(state, "villagers"), RTSUnits.get(state, "map_radius")) do
+        point = ^ candidate
+      end
+      slot = slot + 1
+      directions = List.next(directions)
+    end
+    if point do
+      id = RTSUnits.get(state, "next_villager_id")
+      unit = %{"id" => id, "x" => RTSUnits.get(point, "x"), "z" => RTSUnits.get(point, "z"),
+               "hp" => 30, "max_hp" => 30, "attack_interval_ticks" => 6,
+               "cargo" => 0, "cargo_kind" => void, "autonomous" => false, "order" => void}
+      state = Map.put(state, "villagers", List.append_one(RTSUnits.get(state, "villagers"), unit))
+      Map.put(state, "next_villager_id", id + 1)
+    else false end
+  }
+  def nearby = fn (a, b) {
+    ax = RTSUnits.floor((F64) RTSUnits.get(a, "x") / (F64) 1.8)
+    az = RTSUnits.floor((F64) RTSUnits.get(a, "z") / (F64) 1.8)
+    bx = RTSUnits.floor((F64) RTSUnits.get(b, "x") / (F64) 1.8)
+    bz = RTSUnits.floor((F64) RTSUnits.get(b, "z") / (F64) 1.8)
+    RTSUnits.abs(ax - bx) <= 1 && RTSUnits.abs(az - bz) <= 1
+  }
+  def blockers = fn (v, units) {
+    order = RTSUnits.get(v, "order")
+    near_goal = RTSUnits.get(order, "kind") == "move" &&
+                RTSUnits.distance(v, order) <= (F64) 1.8
+    # filter, like find_if, retains callback results in the pinned runtime.
+    List.filter(units, fn (other) {
+      if RTSUnits.get(other, "id") != RTSUnits.get(v, "id") &&
+         (RTSUnits.nearby(v, other) || (near_goal && RTSUnits.nearby(order, other))) do
+        other
+      else false end
+    })
+  }
+  def candidate = fn (v, dx, dz, step) {
+    %{"x" => (F64) RTSUnits.get(v, "x") + dx * step,
+      "z" => (F64) RTSUnits.get(v, "z") + dz * step}
+  }
+  def steer = fn (v, dx, dz, blockers, radius) {
+    side = if RTSUnits.get(v, "id") mod 2 == 1 do (F64) 1 else (F64) -1 end
+    d = (F64) 0.7071067811865476
+    turns = [{d, side * d}, {d, ((F64) 0 - side) * d}, {(F64) 0, side},
+             {(F64) 0, ((F64) 0 - side)}, {((F64) 0 - d), side * d}, {((F64) 0 - d), ((F64) 0 - side) * d}, {(F64) -1, (F64) 0}]
+    List.find_if(turns, fn (turn) {
+      {cosine, sine} = ^ turn
+      point = RTSUnits.candidate(v, dx * cosine - dz * sine, dx * sine + dz * cosine, (F64) 0.55)
+      if RTSUnits.free(point, blockers, radius) do point else false end
+    })
+  }
+  def move = fn (v, target, range, blockers, radius) {
+    distance = RTSUnits.distance(v, target)
+    if distance <= range do v else
+      dx = ((F64) RTSUnits.get(target, "x") - (F64) RTSUnits.get(v, "x")) / distance
+      dz = ((F64) RTSUnits.get(target, "z") - (F64) RTSUnits.get(v, "z")) / distance
+      step = if distance - range < (F64) 0.55 do distance - range else (F64) 0.55 end
+      point = RTSUnits.candidate(v, dx, dz, step)
+      if ! RTSUnits.free(point, blockers, radius) do
+        point = RTSUnits.steer(v, dx, dz, blockers, radius)
+      end
+      if point do
+        v = Map.put(v, "x", RTSUnits.get(point, "x"))
+        Map.put(v, "z", RTSUnits.get(point, "z"))
+      else v end
+    end
+  }
+end

@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-29",
+  "base_commit": "e5bebfe",
+  "working_tree": "KC3 maps ruleset 2 continuation, uncommitted",
+  "kc3_revision": "4bdffa88b35a496ca0a856a9eb58486cf6e2029c",
+  "machine": {
+    "os": "OpenBSD 8.0",
+    "cpu": "Intel Core i5-10310U 1.70 GHz",
+    "logical_cpus": 8,
+    "physical_memory_bytes": 16903794688
+  },
+  "limits": "Single local samples on a shared host. The middle run overlapped a second KC3 opening probe. RSS includes shared mappings. Idle experimental worker, no units or gathering. Full reply and JSON port round trips, not pure tick CPU time.",
+  "runs": {
+    "before_resource_cache": {
+      "otp": "28",
+      "elixir": "1.20.5",
+      "seed": 12345,
+      "sample_ticks": 50,
+      "ruleset_version": 2,
+      "port_start_us": 420,
+      "new_match_round_trip_us": 2656043,
+      "tick_round_trip_p50_us": 64121,
+      "tick_round_trip_p95_us": 201954,
+      "snapshot_round_trip_us": 55547,
+      "snapshot_bytes": 9514,
+      "worker_rss_kib": 15648,
+      "resource_count": 118
+    },
+    "cached_with_concurrent_probe": {
+      "otp": "28",
+      "elixir": "1.20.5",
+      "seed": 12345,
+      "sample_ticks": 50,
+      "ruleset_version": 2,
+      "port_start_us": 426,
+      "new_match_round_trip_us": 3022601,
+      "tick_round_trip_p50_us": 49352,
+      "tick_round_trip_p95_us": 223204,
+      "snapshot_round_trip_us": 39680,
+      "snapshot_bytes": 9514,
+      "worker_rss_kib": 16520,
+      "resource_count": 118
+    },
+    "cached_final": {
+      "otp": "28",
+      "elixir": "1.20.5",
+      "seed": 12345,
+      "sample_ticks": 50,
+      "ruleset_version": 2,
+      "port_start_us": 516,
+      "new_match_round_trip_us": 2700689,
+      "tick_round_trip_p50_us": 50186,
+      "tick_round_trip_p95_us": 59488,
+      "snapshot_round_trip_us": 40813,
+      "snapshot_bytes": 9514,
+      "worker_rss_kib": 16432,
+      "resource_count": 118
+    }
+  }
+}

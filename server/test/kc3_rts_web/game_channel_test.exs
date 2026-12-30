@@ -6,14 +6,14 @@ defmodule KC3RTSWeb.GameChannelTest do
   test "joins with a RTS snapshot and applies a recruitment command" do
     {:ok, %{match_id: game_id, token: token}} = MatchManager.create()
 
-    assert {:ok, %{world: %{protocol_version: 3, tick: 0}}, socket} =
+    assert {:ok, %{world: %{protocol_version: 4, tick: 0}}, socket} =
              socket(KC3RTSWeb.UserSocket, nil, %{match_id: game_id, token: token})
              |> subscribe_and_join(KC3RTSWeb.GameChannel, "game:" <> game_id)
 
     reference = command(socket, %{"type" => "spawn_villager", "building_id" => 1})
     assert_reply(reference, :ok, %{world: %{villagers: villagers}})
     assert length(villagers) == 4
-    assert_broadcast("world_patch", %{protocol_version: 3, revision: 1})
+    assert_broadcast("world_patch", %{protocol_version: 4, revision: 1})
   end
 
   test "rejects malformed game ids" do
@@ -22,6 +22,34 @@ defmodule KC3RTSWeb.GameChannelTest do
     assert {:error, %{reason: "invalid_game_id"}} =
              socket(KC3RTSWeb.UserSocket, nil, %{match_id: game_id, token: token})
              |> subscribe_and_join(KC3RTSWeb.GameChannel, "game:bad/id")
+  end
+
+  test "toggles autonomous labor and rejects malformed switches without changing units" do
+    {:ok, %{match_id: game_id, token: token}} = MatchManager.create()
+
+    {:ok, _, socket} =
+      socket(KC3RTSWeb.UserSocket, nil, %{match_id: game_id, token: token})
+      |> subscribe_and_join(KC3RTSWeb.GameChannel, "game:" <> game_id)
+
+    reference =
+      command(socket, %{"type" => "autonomy", "villager_ids" => [1, 2], "enabled" => true})
+
+    assert_reply(reference, :ok, %{world: %{villagers: units}})
+    assert Enum.map(units, & &1.autonomous) == [true, true, false]
+
+    reference =
+      command(socket, %{"type" => "autonomy", "villager_ids" => [1], "enabled" => "yes"})
+
+    assert_reply(reference, :error, %{reason: "invalid_command"})
+
+    reference =
+      command(socket, %{"type" => "autonomy", "villager_ids" => [1, 999], "enabled" => false})
+
+    assert_reply(reference, :error, %{reason: "invalid_selection"})
+    reference = command(socket, %{"type" => "stop", "villager_ids" => [1]})
+    assert_reply(reference, :ok, %{world: %{villagers: stopped}})
+    assert Enum.map(stopped, & &1.autonomous) == [false, true, false]
+    assert hd(stopped).order == nil
   end
 
   test "returns snapshots, applies orders, and reports rejected commands" do

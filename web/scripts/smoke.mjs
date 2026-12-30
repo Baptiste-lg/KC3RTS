@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -149,14 +149,49 @@ function woodNodes(seed) {
     .sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z));
 }
 function project(point, rect, y = 0) {
-  const height = Math.max(42, 64 / (rect.width / rect.height));
+  const height = Math.max(96, 112 / (rect.width / rect.height));
   const scale = rect.height / height;
-  return { x: rect.left + rect.width / 2 + (point.x - point.z) / Math.sqrt(2) * scale,
-    y: rect.top + rect.height / 2 + ((point.x + point.z) / Math.sqrt(6) - y * Math.sqrt(2 / 3)) * scale };
+  return { x: rect.left + rect.width / 2 + point.x * scale,
+    y: rect.top + rect.height / 2 + (point.z - y) * scale };
 }
 
 let profile;
 let devtools;
+
+async function checkHudLayout() {
+  const failures = await devtools.evaluate(`(() => {
+    const selectors = [".topbar", ".objective-panel", ".world-tools", ".command-panel", ".minimap-panel"];
+    const panels = selectors.map((name) => ({ name, rect: document.querySelector(name).getBoundingClientRect() }));
+    const failures = [];
+    for (const { name, rect } of panels) {
+      if (rect.left < 0 || rect.top < 0 || rect.right > innerWidth + 1 || rect.bottom > innerHeight + 1) failures.push(name + " outside viewport");
+    }
+    for (let a = 0; a < panels.length; a++) for (let b = a + 1; b < panels.length; b++) {
+      const x = panels[a], y = panels[b];
+      if (Math.min(x.rect.right, y.rect.right) - Math.max(x.rect.left, y.rect.left) > 1 &&
+          Math.min(x.rect.bottom, y.rect.bottom) - Math.max(x.rect.top, y.rect.top) > 1) failures.push(x.name + " overlaps " + y.name);
+    }
+    return failures;
+  })()`);
+  if (failures.length) throw new Error(`HUD layout: ${failures.join(", ")}`);
+}
+
+async function checkFieldGuide() {
+  await devtools.evaluate('document.getElementById("menu-open").click()');
+  const before = await devtools.evaluate('document.getElementById("tick").textContent');
+  const menu = await devtools.evaluate('document.getElementById("game-menu").open');
+  if (!menu) throw new Error("Field guide did not open");
+  if (pagesMode) {
+    await sleep(1300);
+    const after = await devtools.evaluate('document.getElementById("tick").textContent');
+    if (after !== before) throw new Error("Solo simulation advanced while paused");
+    const counts = await devtools.evaluate('(() => { const before = document.getElementById("villagers").textContent; document.getElementById("recruit").click(); return [before, document.getElementById("villagers").textContent]; })()');
+    if (counts[0] !== counts[1]) throw new Error("Paused game accepted recruitment");
+  }
+  await devtools.evaluate('document.getElementById("resume").click()');
+  await until(async () => await devtools.evaluate('document.getElementById("tick").textContent') !== before, 10000, "simulation resume");
+}
+
 
 try {
   if (!pagesMode) start("Phoenix", "mix", ["run", "--no-halt"], serverDirectory);
@@ -219,6 +254,9 @@ try {
       state.wood === 30 && state.stone === 15 && state.gold === 20 &&
       state.villagers === 3 && state.enemyHp === 250 ? state : false;
   }, process.env.KC3RTS_SMOKE_QUALITY === "normal" ? 90_000 : 60_000, "live RTS map");
+
+  await checkHudLayout();
+  await checkFieldGuide();
 
   if (process.env.KC3RTS_OPENING_SCREENSHOT) {
     const jpeg = /\.jpe?g$/i.test(process.env.KC3RTS_OPENING_SCREENSHOT);
@@ -300,7 +338,78 @@ try {
     await writeFile(process.env.KC3RTS_SMOKE_SCREENSHOT, Buffer.from(screenshot.data, "base64"));
   }
 
-  console.log(`Browser smoke passed: WebGL RTS map and minimap, ${pagesMode ? "static solo mode" : "Phoenix socket"}, recruitment (${initial.villagers} → ${recruited.villagers}), ordered wood delivery (${recruited.wood} → ${delivered.wood}) and stop order.`);
+  await checkHudLayout();
+  await devtools.evaluate('document.getElementById("idle").click()');
+  if (!(await devtools.evaluate('document.getElementById("selection-detail").textContent')).includes("Idle")) throw new Error("Idle shortcut did not select a free worker");
+  await devtools.evaluate('document.getElementById("home").click()');
+  if (!(await devtools.evaluate('document.getElementById("selection").textContent')).includes("Town center")) throw new Error("Home control did not select the town center");
+
+  // Exercise the same explicit order button used by touch players.
+  await devtools.send("Input.dispatchKeyEvent", { type: "keyDown", key: "a", code: "KeyA", modifiers: 2 });
+  await devtools.send("Input.dispatchKeyEvent", { type: "keyUp", key: "a", code: "KeyA", modifiers: 0 });
+  await devtools.evaluate('document.getElementById("order").click()');
+  const destination = project({ x: -7, z: 8 }, rect);
+  await devtools.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+  await devtools.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: destination.x, y: destination.y, id: 1 }] });
+  await devtools.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await devtools.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+  const stopEnabled = await until(() => devtools.evaluate('!document.getElementById("stop").disabled'), 10000, "touch order acknowledgement");
+  if (!stopEnabled) throw new Error("Explicit order control did not issue a move");
+  await devtools.evaluate('document.getElementById("stop").click()');
+
+  const beforeAutonomy = await devtools.evaluate(STATE);
+  await devtools.evaluate('document.getElementById("autonomy").click()');
+  await until(() => devtools.evaluate('document.getElementById("autonomy").getAttribute("aria-pressed") === "true"'), 10000, "autonomy acknowledgement");
+  await until(async () => {
+    const state = await devtools.evaluate(STATE);
+    return state.wood + state.stone + state.gold > beforeAutonomy.wood + beforeAutonomy.stone + beforeAutonomy.gold;
+  }, 90000, "autonomous resource delivery");
+  await devtools.evaluate('document.getElementById("stop").click()');
+  await until(() => devtools.evaluate('document.getElementById("selection-detail").textContent.startsWith("0 autonomous")'), 10000, "manual stop overriding autonomy");
+  await devtools.evaluate('document.getElementById("home").click()');
+
+  const canLoseContext = await devtools.evaluate(`(() => {
+    const extension = document.querySelector("#scene canvas").getContext("webgl2").getExtension("WEBGL_lose_context");
+    if (!extension) return false;
+    window.__smokeRestoreContext = () => extension.restoreContext();
+    extension.loseContext(); return true;
+  })()`);
+  if (!canLoseContext) throw new Error("WebGL context-loss extension unavailable for recovery check");
+  await until(() => devtools.evaluate('!document.getElementById("fallback").hidden'), 10000, "graphics interruption feedback");
+  if (pagesMode) {
+    const beforeLoss = await devtools.evaluate('document.getElementById("tick").textContent');
+    await sleep(1200);
+    if (await devtools.evaluate('document.getElementById("tick").textContent') !== beforeLoss) throw new Error("Solo simulation advanced during graphics loss");
+  }
+  await devtools.evaluate('window.__smokeRestoreContext()');
+  await until(() => devtools.evaluate('document.getElementById("fallback").hidden'), 10000, "graphics restoration");
+  await devtools.evaluate('delete window.__smokeRestoreContext');
+
+  if (process.env.KC3RTS_UI_REVIEW_DIR) {
+    const directory = resolve(webDirectory, process.env.KC3RTS_UI_REVIEW_DIR);
+    await mkdir(directory, { recursive: true });
+    for (const [width, height] of [[1366, 768], [1100, 550], [390, 844], [844, 390]]) {
+      await devtools.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+      await sleep(250);
+      for (const scale of ["standard", "large"]) {
+        await devtools.evaluate(`(() => { const select = document.getElementById("ui-scale"); select.value = "${scale}"; select.dispatchEvent(new Event("change")); })()`);
+        await checkHudLayout();
+      }
+      await devtools.evaluate('(() => { const select = document.getElementById("ui-scale"); select.value = "standard"; select.dispatchEvent(new Event("change")); })()');
+      const screenshot = await devtools.send("Page.captureScreenshot", { format: "png" });
+      await writeFile(join(directory, `settlement-seed-${initial.mapSeed}-${width}x${height}.png`), Buffer.from(screenshot.data, "base64"));
+      await devtools.send("Input.dispatchKeyEvent", { type: "keyDown", key: "a", code: "KeyA", modifiers: 2 });
+      await devtools.send("Input.dispatchKeyEvent", { type: "keyUp", key: "a", code: "KeyA", modifiers: 0 });
+      await checkHudLayout();
+      await devtools.evaluate('document.getElementById("home").click()');
+    }
+    await devtools.evaluate('document.getElementById("menu-open").click()');
+    const guide = await devtools.send("Page.captureScreenshot", { format: "png" });
+    await writeFile(join(directory, "field-guide.png"), Buffer.from(guide.data, "base64"));
+    await devtools.evaluate('document.getElementById("resume").click()');
+  }
+
+  console.log(`Browser smoke passed: responsive HUD, field guide, pause/resume, idle/home/touch-order controls, autonomous delivery and manual override, WebGL recovery; WebGL RTS map and minimap, ${pagesMode ? "static solo mode" : "Phoenix socket"}, recruitment (${initial.villagers} → ${recruited.villagers}), ordered wood delivery (${recruited.wood} → ${delivered.wood}) and stop order.`);
 } catch (error) {
   console.error(error);
   if (devtools) {

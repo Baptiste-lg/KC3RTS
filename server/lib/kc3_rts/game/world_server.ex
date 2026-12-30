@@ -200,7 +200,7 @@ defmodule KC3RTS.Game.WorldServer do
       topic(state.game_id),
       "world_patch",
       %{
-        protocol_version: 3,
+        protocol_version: 4,
         base_revision: previous.revision,
         revision: state.revision,
         tick: after_world.tick,

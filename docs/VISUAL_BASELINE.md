@@ -26,3 +26,21 @@ seconds on this machine's SwiftShader path; it remained at “Preparing the
 map…”. Low-quality captures and interactions passed. This does not establish
 normal-quality behavior on a hardware-accelerated browser. Recheck with a
 real GPU and capture normal-quality frames before accepting visual changes.
+
+## Field desk update — 2026-12-29
+
+The historical captures above are retained for comparison. The resource strip
+and minimap no longer overlap at 390×844; compact commands replace the large
+glass panels. See the [new captures and verification record](IMPROVEMENTS_2026-12-29.md)
+and [art direction](ART_DIRECTION.md). Both low and normal-quality smoke now
+completed on this session's software-rendered Chromium. This is not a hardware
+performance comparison with the September baseline. Overhead geography,
+crowded-midgame review and the full zoom matrix remain open.
+
+## Overhead village — 2026-12-30
+
+The [new comparison and captures](LIVING_WORLD_2026-12-30.md) now show original
+seeded coastlines, terrain regions, smaller buildings and four-direction
+villagers. The minimap uses the same terrain. Real browser checks include
+autonomous delivery and a manual override; terrain navigation and crowded
+human playtests remain open.

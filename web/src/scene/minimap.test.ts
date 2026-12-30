@@ -56,3 +56,39 @@ describe("minimap coordinates", () => {
     expect(listeners.has("pointerdown")).toBe(false);
   });
 });
+
+describe("minimap navigation", () => {
+  it("supports dragging, bounded keyboard movement and listener cleanup", () => {
+    const listeners = new Map<string, (event: PointerEvent | KeyboardEvent) => void>();
+    const canvas = {
+      width: 192, height: 192,
+      addEventListener: (event: string, handler: (event: PointerEvent | KeyboardEvent) => void) => listeners.set(event, handler),
+      removeEventListener: (event: string) => listeners.delete(event),
+      getContext: () => null,
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 192, height: 192 }),
+      setPointerCapture: vi.fn(), hasPointerCapture: () => true, releasePointerCapture: vi.fn(),
+    } as unknown as HTMLCanvasElement;
+    const focus = vi.fn();
+    const minimap = new Minimap(canvas, focus);
+    minimap.draw(createLocalWorld(), { x: 0, z: 0 }, []);
+    const pointer = (clientX: number, pointerId = 1) => ({ clientX, clientY: 96, pointerId, button: 0 }) as PointerEvent;
+    listeners.get("pointerdown")!({ ...pointer(96), button: 2 } as PointerEvent);
+    expect(focus).not.toHaveBeenCalled();
+    listeners.get("pointerdown")!(pointer(96));
+    listeners.get("pointermove")!(pointer(192, 2));
+    expect(focus).toHaveBeenLastCalledWith({ x: 0, z: 0 });
+    listeners.get("pointermove")!(pointer(192));
+    expect(focus).toHaveBeenLastCalledWith({ x: 52, z: 0 });
+    listeners.get("pointerup")!(pointer(192));
+    listeners.get("pointermove")!(pointer(0));
+    expect(focus).toHaveBeenLastCalledWith({ x: 52, z: 0 });
+    const key = { code: "ArrowRight", preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    listeners.get("keydown")!(key as unknown as KeyboardEvent);
+    expect(focus).toHaveBeenLastCalledWith({ x: 52, z: 0 });
+    listeners.get("keydown")!({ ...key, code: "ArrowUp" } as unknown as KeyboardEvent);
+    expect(focus).toHaveBeenLastCalledWith({ x: 52, z: -6.5 });
+    expect(key.preventDefault).toHaveBeenCalled();
+    minimap.dispose();
+    expect(listeners.size).toBe(0);
+  });
+});

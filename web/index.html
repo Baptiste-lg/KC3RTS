@@ -1,16 +1,80 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#13251d"><title>KC3RTS — Real-time strategy</title></head>
-<body><main class="game-shell">
-  <div id="scene" class="scene-stage"></div><div class="screen-vignette" aria-hidden="true"></div>
-  <header class="topbar"><div id="connection" class="connection" data-state="connecting" role="status"><span class="connection-dot"></span><span id="connection-label">Connecting…</span></div></header>
-  <aside class="resources-panel" aria-label="Resources"><div class="panel-heading"><span class="eyebrow">RESOURCES</span><span id="tick" class="tick-label">00:00</span></div>
-    <div class="resource-row three"><div class="resource-card small-card"><span class="resource-symbol wood">♣</span><div><span class="stat-label">Wood</span><strong id="wood" class="stat-value">—</strong></div></div><div class="resource-card small-card"><span class="resource-symbol stone">⬟</span><div><span class="stat-label">Stone</span><strong id="stone" class="stat-value">—</strong></div></div><div class="resource-card small-card"><span class="resource-symbol gold">◆</span><div><span class="stat-label">Gold</span><strong id="gold" class="stat-value">—</strong></div></div></div>
-    <div class="resource-row"><div class="resource-card small-card"><div><span class="stat-label">Villagers</span><strong id="villagers" class="stat-value">—</strong></div></div><div class="resource-card small-card"><div><span class="stat-label">Enemy base · HP</span><strong id="enemy-hp" class="stat-value">—</strong></div></div></div>
-    <div class="panel-foot">Map <span id="map-seed">—</span> · Objective: destroy the enemy base.</div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#20271f">
+  <meta name="description" content="An original pixel-art RTS prototype. Gather resources, grow your settlement and destroy the enemy base.">
+  <title>KC3RTS — The settlement</title>
+</head>
+<body>
+<main class="game-shell">
+  <div id="scene" class="scene-stage"></div>
+  <header class="topbar">
+    <a class="wordmark" href="https://github.com/baptiste-lg/KC3RTS" target="_blank" rel="noreferrer" aria-label="KC3RTS source code">KC3<span>RTS</span></a>
+    <section class="resources-panel" aria-label="Stockpile">
+      <div class="resource-stat"><i class="resource-icon wood" aria-hidden="true"></i><span class="stat-label">Wood</span><strong id="wood">—</strong></div>
+      <div class="resource-stat"><i class="resource-icon stone" aria-hidden="true"></i><span class="stat-label">Stone</span><strong id="stone">—</strong></div>
+      <div class="resource-stat"><i class="resource-icon gold" aria-hidden="true"></i><span class="stat-label">Gold</span><strong id="gold">—</strong></div>
+      <div class="resource-stat people"><i class="resource-icon worker" aria-hidden="true"></i><span class="stat-label">Villagers</span><strong id="villagers">—</strong></div>
+    </section>
+    <span id="tick" class="tick-label" aria-label="Match time">00:00</span>
+    <div id="connection" class="connection" data-state="connecting" role="status"><span class="connection-dot" aria-hidden="true"></span><span id="connection-label">Connecting…</span></div>
+    <button id="menu-open" class="quiet-button" type="button" aria-haspopup="dialog">Menu <kbd>Esc</kbd></button>
+  </header>
+  <aside class="objective-panel" aria-label="Objective">
+    <span class="eyebrow">THE SETTLEMENT</span>
+    <strong>Destroy the enemy base</strong>
+    <span class="objective-detail">Enemy HP <b id="enemy-hp">—</b><span class="map-seed"> · Map <span id="map-seed">—</span></span></span>
+    <div class="enemy-meter" aria-hidden="true"><span id="enemy-health"></span></div>
   </aside>
-  <section class="command-panel" aria-label="Commands"><div class="command-type"><span class="type-line"></span> ORDERS</div><h1 id="selection">Town center</h1><div id="selection-detail" class="selection-detail">Select a building or villagers.</div><p id="command-help">Left click to select; right click to issue orders.</p><div class="command-actions"><button id="recruit" class="recruit-button" type="button" disabled><span>Recruit villager</span><span class="button-cost">♣ 5 · ◆ 5</span></button><button id="build" class="recruit-button secondary" type="button" disabled><span>Build town center</span><span class="button-cost">♣ 25 · ⬟ 15</span></button><button id="stop" class="recruit-button stop-button" type="button" hidden><span>Stop villagers</span><span class="button-cost">X</span></button></div><div id="notice" class="notice" role="status">Preparing the map…</div></section>
-  <aside class="minimap-panel" aria-label="Minimap"><div class="panel-heading"><span class="eyebrow">MINIMAP</span><span class="minimap-legend">● Enemy base</span></div><canvas id="minimap" width="192" height="192" aria-label="Click to move the camera"></canvas></aside>
-  <div class="controls-hint"><span>Left click · select</span><span>Right click · order</span><span>Drag · select multiple</span><span>Wheel · zoom</span></div>
-  <div id="loading" class="loading-overlay" role="status"><div class="loading-emblem"></div><strong>Preparing the map</strong></div><div id="fallback" class="fallback-overlay" hidden><strong>WebGL unavailable</strong><span>Enable WebGL and reload the page.</span></div>
-</main><noscript>This game requires JavaScript and WebGL.</noscript><script type="module" src="/src/main.ts"></script></body></html>
+  <nav class="world-tools" aria-label="Map controls">
+    <button id="home" class="quiet-button" type="button" title="Return to your town center (Home)">Town <kbd>Home</kbd></button>
+    <button id="idle" class="quiet-button" type="button" title="Select the next idle villager (I)">Idle <b id="idle-count">0</b> <kbd>I</kbd></button>
+    <button id="zoom-out" class="quiet-button zoom-button" type="button" aria-label="Zoom out">−</button>
+    <button id="zoom-in" class="quiet-button zoom-button" type="button" aria-label="Zoom in">+</button>
+  </nav>
+  <section class="command-panel" aria-label="Selection and commands">
+    <div class="selection-summary">
+      <span class="eyebrow">SELECTION</span>
+      <h1 id="selection">Town center</h1>
+      <div id="selection-detail" class="selection-detail">Preparing your settlement…</div>
+      <div id="selection-meter" class="selection-meter" role="progressbar" aria-label="Selection health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="selection-health"></span></div>
+      <p id="command-help">Select a villager to begin.</p>
+    </div>
+    <div class="command-actions">
+      <button id="recruit" class="action-button" type="button" disabled><span>Recruit villager <kbd>V</kbd></span><small>5 wood · 5 gold</small></button>
+      <button id="build" class="action-button" type="button" disabled hidden aria-pressed="false"><span>Town center <kbd>B</kbd></span><small>25 wood · 15 stone</small></button>
+      <button id="autonomy" class="action-button secondary" type="button" disabled aria-pressed="false"><span>Auto work <kbd>L</kbd></span><small id="autonomy-detail">All villagers · off</small></button>
+      <button id="order" class="action-button secondary" type="button" hidden aria-pressed="false"><span>Give order <kbd>O</kbd></span><small>Then tap a target</small></button>
+      <button id="stop" class="action-button secondary" type="button" hidden><span>Stop <kbd>X</kbd></span><small>Keep carried goods</small></button>
+      <p id="action-hint" class="action-hint"></p>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite">Preparing the map…</div>
+  </section>
+  <aside class="minimap-panel" aria-label="Minimap">
+    <div class="panel-heading"><span class="eyebrow">TERRITORY</span><span class="minimap-legend">◆ Enemy</span></div>
+    <canvas id="minimap" width="192" height="192" tabindex="0" role="img" aria-label="Minimap. Click or drag to move the camera; use arrow keys when focused."></canvas>
+  </aside>
+  <div id="loading" class="loading-overlay" role="status"><div class="loading-emblem" aria-hidden="true"></div><span class="eyebrow">KC3RTS</span><strong>Preparing your settlement</strong><span id="loading-detail">Growing the woodland. Placing the first stones.</span><button id="loading-retry" class="quiet-button" type="button" hidden>Try again</button></div>
+  <div id="fallback" class="fallback-overlay" role="alert" hidden><span class="eyebrow">GRAPHICS INTERRUPTED</span><strong id="fallback-title">The map could not be drawn</strong><span id="fallback-detail">Enable WebGL, then reload to try again.</span><button id="reload" class="action-button" type="button">Reload game</button></div>
+  <dialog id="game-menu" aria-labelledby="menu-title" aria-describedby="menu-status">
+    <div class="dialog-heading"><span class="eyebrow">KC3RTS · FIELD GUIDE</span><button id="menu-close" class="quiet-button" type="button" aria-label="Close menu">×</button></div>
+    <h2 id="menu-title">The settlement</h2>
+    <p id="menu-status">Solo game paused.</p>
+    <p id="result-summary" hidden></p>
+    <div class="field-guide">
+      <section><span class="guide-number">01</span><h3>Let them work</h3><p>Auto work lets villagers gather, deliver and help build on their own. Select workers to change only their autonomy. A manual order or Stop takes control.</p></section>
+      <section><span class="guide-number">02</span><h3>Expand</h3><p>Recruit at your town center with <kbd>V</kbd>. Select workers and press <kbd>B</kbd> to build another.</p></section>
+      <section><span class="guide-number">03</span><h3>Overcome</h3><p>Find the red base on the minimap. Order villagers to attack it. Destroy it to win.</p></section>
+    </div>
+    <p class="prototype-note">Solo prototype · the enemy base is a passive target. No opposing army yet.</p>
+    <details><summary>Controls & shortcuts</summary><dl class="shortcut-list"><dt>Select</dt><dd>Click / drag · Shift adds units</dd><dt>Order</dt><dd>Right click, or Give order + tap</dd><dt>Camera</dt><dd>WASD / arrows · wheel zoom · touch drag</dd><dt>Selection</dt><dd>Ctrl+A all · I idle · Home town</dd><dt>Groups</dt><dd>Ctrl+1–9 save · 1–9 recall · twice to center</dd><dt>Cancel</dt><dd>Escape cancels an order or selection, then opens the menu</dd></dl></details>
+    <div class="settings-row"><label for="quality">Graphics <select id="quality"><option value="normal">Normal</option><option value="low">Low · reduced rendering</option></select></label><label for="ui-scale">Interface <select id="ui-scale"><option value="standard">Standard</option><option value="large">Larger text</option></select></label></div>
+    <div class="dialog-actions"><button id="resume" class="action-button" type="button">Return to settlement</button><button id="reconnect" class="quiet-button" type="button" hidden>Reconnect</button><button id="restart" class="quiet-button" type="button">Replay this map</button><button id="new-map" class="quiet-button" type="button">New map</button></div>
+  </dialog>
+</main>
+<noscript>This game requires JavaScript and WebGL.</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

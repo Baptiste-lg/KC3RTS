@@ -1,0 +1,5778 @@
+{
+  "version": 1,
+  "maps": [
+    {
+      "state": {
+        "seed": 1,
+        "resources": [
+          {
+            "id": 1,
+            "x": 14.0,
+            "kind": "stone",
+            "z": -12.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 2,
+            "x": -14.0,
+            "kind": "gold",
+            "z": 12.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 3,
+            "x": 9.5,
+            "kind": "stone",
+            "z": 36.8,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 4,
+            "x": 44.0,
+            "kind": "stone",
+            "z": -29.2,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 5,
+            "x": -22.3,
+            "kind": "stone",
+            "z": 22.9,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 6,
+            "x": -38.6,
+            "kind": "stone",
+            "z": 5.7,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 7,
+            "x": 35.4,
+            "kind": "stone",
+            "z": 46.5,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 8,
+            "x": 21.3,
+            "kind": "stone",
+            "z": 43.9,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 9,
+            "x": -19.1,
+            "kind": "stone",
+            "z": -7.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 10,
+            "x": 37.6,
+            "kind": "gold",
+            "z": 14.4,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 11,
+            "x": -31.5,
+            "kind": "gold",
+            "z": 33.7,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 12,
+            "x": 38.2,
+            "kind": "gold",
+            "z": -19.4,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 13,
+            "x": 41.0,
+            "kind": "gold",
+            "z": -8.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 14,
+            "x": -18.0,
+            "kind": "gold",
+            "z": 1.4,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 15,
+            "x": 11.4,
+            "kind": "wood",
+            "z": 17.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 16,
+            "x": 15.8,
+            "kind": "wood",
+            "z": 13.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 17,
+            "x": 14.4,
+            "kind": "wood",
+            "z": 6.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 18,
+            "x": 14.5,
+            "kind": "wood",
+            "z": 18.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 19,
+            "x": 8.9,
+            "kind": "wood",
+            "z": 17.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 20,
+            "x": 16.6,
+            "kind": "wood",
+            "z": 10.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 21,
+            "x": 12.1,
+            "kind": "wood",
+            "z": 11.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 22,
+            "x": 7.4,
+            "kind": "wood",
+            "z": 8.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 23,
+            "x": -3.9,
+            "kind": "wood",
+            "z": -32.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 24,
+            "x": -2.0,
+            "kind": "wood",
+            "z": -27.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 25,
+            "x": 4.3,
+            "kind": "wood",
+            "z": -34.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 26,
+            "x": -11.7,
+            "kind": "wood",
+            "z": -39.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 27,
+            "x": -1.1,
+            "kind": "wood",
+            "z": -29.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 28,
+            "x": -12.7,
+            "kind": "wood",
+            "z": -37.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 29,
+            "x": 3.5,
+            "kind": "wood",
+            "z": -29.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 30,
+            "x": 5.9,
+            "kind": "wood",
+            "z": -37.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 31,
+            "x": -6.6,
+            "kind": "wood",
+            "z": -41.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 32,
+            "x": -3.0,
+            "kind": "wood",
+            "z": -42.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 33,
+            "x": -11.3,
+            "kind": "wood",
+            "z": -29.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 34,
+            "x": -13.6,
+            "kind": "wood",
+            "z": -28.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 35,
+            "x": -12.2,
+            "kind": "wood",
+            "z": -26.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 36,
+            "x": -7.4,
+            "kind": "wood",
+            "z": -25.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 37,
+            "x": 0.8,
+            "kind": "wood",
+            "z": -36.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 38,
+            "x": 3.0,
+            "kind": "wood",
+            "z": -40.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 39,
+            "x": -1.9,
+            "kind": "wood",
+            "z": -24.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 40,
+            "x": 3.1,
+            "kind": "wood",
+            "z": -24.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 41,
+            "x": 4.7,
+            "kind": "wood",
+            "z": -31.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 42,
+            "x": -10.9,
+            "kind": "wood",
+            "z": -32.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 43,
+            "x": -10.6,
+            "kind": "wood",
+            "z": -24.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 44,
+            "x": -5.6,
+            "kind": "wood",
+            "z": -19.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 45,
+            "x": 24.5,
+            "kind": "wood",
+            "z": -27.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 46,
+            "x": 34.4,
+            "kind": "wood",
+            "z": -16.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 47,
+            "x": 15.2,
+            "kind": "wood",
+            "z": -17.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 48,
+            "x": 31.6,
+            "kind": "wood",
+            "z": -22.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 49,
+            "x": 21.7,
+            "kind": "wood",
+            "z": -22.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 50,
+            "x": 19.8,
+            "kind": "wood",
+            "z": -6.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 51,
+            "x": 18.4,
+            "kind": "wood",
+            "z": -24.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 52,
+            "x": 32.2,
+            "kind": "wood",
+            "z": -14.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 53,
+            "x": 27.4,
+            "kind": "wood",
+            "z": -29.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 54,
+            "x": 23.6,
+            "kind": "wood",
+            "z": -9.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 55,
+            "x": 29.1,
+            "kind": "wood",
+            "z": -7.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 56,
+            "x": 29.3,
+            "kind": "wood",
+            "z": -25.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 57,
+            "x": 18.7,
+            "kind": "wood",
+            "z": -16.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 58,
+            "x": 15.1,
+            "kind": "wood",
+            "z": -22.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 59,
+            "x": 27.3,
+            "kind": "wood",
+            "z": -20.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 60,
+            "x": 24.4,
+            "kind": "wood",
+            "z": -23.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 61,
+            "x": 29.9,
+            "kind": "wood",
+            "z": -14.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 62,
+            "x": 21.6,
+            "kind": "wood",
+            "z": -26.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 63,
+            "x": 19.1,
+            "kind": "wood",
+            "z": -13.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 64,
+            "x": 16.8,
+            "kind": "wood",
+            "z": -19.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 65,
+            "x": 15.2,
+            "kind": "wood",
+            "z": -25.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 66,
+            "x": 30.7,
+            "kind": "wood",
+            "z": -12.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 67,
+            "x": 35.6,
+            "kind": "wood",
+            "z": 25.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 68,
+            "x": 29.2,
+            "kind": "wood",
+            "z": 36.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 69,
+            "x": 22.0,
+            "kind": "wood",
+            "z": 27.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 70,
+            "x": 28.0,
+            "kind": "wood",
+            "z": 27.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 71,
+            "x": 22.3,
+            "kind": "wood",
+            "z": 30.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 72,
+            "x": 32.9,
+            "kind": "wood",
+            "z": 29.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 73,
+            "x": 24.3,
+            "kind": "wood",
+            "z": 38.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 74,
+            "x": 29.9,
+            "kind": "wood",
+            "z": 33.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 75,
+            "x": 26.3,
+            "kind": "wood",
+            "z": 43.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 76,
+            "x": 32.8,
+            "kind": "wood",
+            "z": 41.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 77,
+            "x": 41.8,
+            "kind": "wood",
+            "z": 37.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 78,
+            "x": 37.7,
+            "kind": "wood",
+            "z": 27.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 79,
+            "x": 39.6,
+            "kind": "wood",
+            "z": 23.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 80,
+            "x": 33.1,
+            "kind": "wood",
+            "z": 34.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 81,
+            "x": 29.7,
+            "kind": "wood",
+            "z": 22.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 82,
+            "x": 24.0,
+            "kind": "wood",
+            "z": 29.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 83,
+            "x": 42.6,
+            "kind": "wood",
+            "z": 28.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 84,
+            "x": 31.0,
+            "kind": "wood",
+            "z": 39.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 85,
+            "x": 42.6,
+            "kind": "wood",
+            "z": 32.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 86,
+            "x": 21.8,
+            "kind": "wood",
+            "z": 35.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 87,
+            "x": 33.2,
+            "kind": "wood",
+            "z": 38.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 88,
+            "x": 35.9,
+            "kind": "wood",
+            "z": 36.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 89,
+            "x": 16.5,
+            "kind": "wood",
+            "z": -37.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 90,
+            "x": 14.2,
+            "kind": "wood",
+            "z": -37.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 91,
+            "x": 12.3,
+            "kind": "wood",
+            "z": -39.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 92,
+            "x": 17.2,
+            "kind": "wood",
+            "z": -34.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 93,
+            "x": 21.2,
+            "kind": "wood",
+            "z": -40.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 94,
+            "x": 17.4,
+            "kind": "wood",
+            "z": -41.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 95,
+            "x": -24.5,
+            "kind": "wood",
+            "z": -3.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 96,
+            "x": -27.2,
+            "kind": "wood",
+            "z": -4.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 97,
+            "x": -25.2,
+            "kind": "wood",
+            "z": 7.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 98,
+            "x": -28.6,
+            "kind": "wood",
+            "z": -0.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 99,
+            "x": -32.3,
+            "kind": "wood",
+            "z": -0.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 100,
+            "x": -22.0,
+            "kind": "wood",
+            "z": 4.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 101,
+            "x": -31.3,
+            "kind": "wood",
+            "z": 24.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 102,
+            "x": -23.5,
+            "kind": "wood",
+            "z": 29.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 103,
+            "x": -28.9,
+            "kind": "wood",
+            "z": 27.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 104,
+            "x": -25.9,
+            "kind": "wood",
+            "z": 27.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 105,
+            "x": -25.2,
+            "kind": "wood",
+            "z": 33.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 106,
+            "x": -28.9,
+            "kind": "wood",
+            "z": 23.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 107,
+            "x": 16.9,
+            "kind": "wood",
+            "z": 2.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 108,
+            "x": 18.2,
+            "kind": "wood",
+            "z": 5.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 109,
+            "x": 20.1,
+            "kind": "wood",
+            "z": -1.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 110,
+            "x": 25.8,
+            "kind": "wood",
+            "z": -0.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 111,
+            "x": 25.0,
+            "kind": "wood",
+            "z": -3.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 112,
+            "x": 24.0,
+            "kind": "wood",
+            "z": 1.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 113,
+            "x": -15.9,
+            "kind": "wood",
+            "z": 44.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 114,
+            "x": -18.5,
+            "kind": "wood",
+            "z": 43.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 115,
+            "x": -16.9,
+            "kind": "wood",
+            "z": 34.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 116,
+            "x": -15.4,
+            "kind": "wood",
+            "z": 41.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 117,
+            "x": -20.8,
+            "kind": "wood",
+            "z": 35.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 118,
+            "x": -15.5,
+            "kind": "wood",
+            "z": 37.6,
+            "amount": 160,
+            "initial_amount": 160
+          }
+        ],
+        "enemy": {
+          "id": 2,
+          "owner": "enemy",
+          "x": -48.0,
+          "progress": 100,
+          "z": -39.8,
+          "hp": 250,
+          "max_hp": 250
+        },
+        "map_radius": 52.0
+      },
+      "input_seed": 1
+    },
+    {
+      "state": {
+        "seed": 42,
+        "resources": [
+          {
+            "id": 1,
+            "x": 14.0,
+            "kind": "stone",
+            "z": -12.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 2,
+            "x": -14.0,
+            "kind": "gold",
+            "z": 12.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 3,
+            "x": -22.9,
+            "kind": "stone",
+            "z": -4.9,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 4,
+            "x": 14.5,
+            "kind": "stone",
+            "z": 43.9,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 5,
+            "x": 12.1,
+            "kind": "stone",
+            "z": 20.3,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 6,
+            "x": -43.0,
+            "kind": "stone",
+            "z": -25.6,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 7,
+            "x": 24.5,
+            "kind": "stone",
+            "z": 3.4,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 8,
+            "x": -4.4,
+            "kind": "stone",
+            "z": -46.8,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 9,
+            "x": 33.9,
+            "kind": "stone",
+            "z": -0.8,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 10,
+            "x": 30.0,
+            "kind": "gold",
+            "z": 27.6,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 11,
+            "x": -2.0,
+            "kind": "gold",
+            "z": 37.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 12,
+            "x": 26.2,
+            "kind": "gold",
+            "z": -7.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 13,
+            "x": 34.3,
+            "kind": "gold",
+            "z": -10.9,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 14,
+            "x": 39.3,
+            "kind": "gold",
+            "z": -43.7,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 15,
+            "x": 6.8,
+            "kind": "wood",
+            "z": 10.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 16,
+            "x": 10.3,
+            "kind": "wood",
+            "z": 11.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 17,
+            "x": 19.8,
+            "kind": "wood",
+            "z": 14.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 18,
+            "x": 14.6,
+            "kind": "wood",
+            "z": 8.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 19,
+            "x": 8.2,
+            "kind": "wood",
+            "z": 12.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 20,
+            "x": 15.7,
+            "kind": "wood",
+            "z": 12.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 21,
+            "x": 13.4,
+            "kind": "wood",
+            "z": 14.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 22,
+            "x": 19.0,
+            "kind": "wood",
+            "z": 10.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 23,
+            "x": -32.2,
+            "kind": "wood",
+            "z": -25.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 24,
+            "x": -38.7,
+            "kind": "wood",
+            "z": -16.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 25,
+            "x": -37.1,
+            "kind": "wood",
+            "z": -11.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 26,
+            "x": -34.6,
+            "kind": "wood",
+            "z": -31.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 27,
+            "x": -39.4,
+            "kind": "wood",
+            "z": -28.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 28,
+            "x": -29.1,
+            "kind": "wood",
+            "z": -19.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 29,
+            "x": -35.0,
+            "kind": "wood",
+            "z": -25.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 30,
+            "x": -18.7,
+            "kind": "wood",
+            "z": -24.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 31,
+            "x": -36.5,
+            "kind": "wood",
+            "z": -18.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 32,
+            "x": -23.8,
+            "kind": "wood",
+            "z": -19.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 33,
+            "x": -23.3,
+            "kind": "wood",
+            "z": -16.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 34,
+            "x": -34.6,
+            "kind": "wood",
+            "z": -15.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 35,
+            "x": -29.1,
+            "kind": "wood",
+            "z": -10.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 36,
+            "x": -26.5,
+            "kind": "wood",
+            "z": -23.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 37,
+            "x": -26.8,
+            "kind": "wood",
+            "z": -32.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 38,
+            "x": -24.7,
+            "kind": "wood",
+            "z": -12.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 39,
+            "x": -34.2,
+            "kind": "wood",
+            "z": -19.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 40,
+            "x": -22.2,
+            "kind": "wood",
+            "z": -23.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 41,
+            "x": -24.6,
+            "kind": "wood",
+            "z": -26.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 42,
+            "x": -26.3,
+            "kind": "wood",
+            "z": -17.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 43,
+            "x": -23.6,
+            "kind": "wood",
+            "z": -28.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 44,
+            "x": -28.4,
+            "kind": "wood",
+            "z": -26.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 45,
+            "x": 40.0,
+            "kind": "wood",
+            "z": -11.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 46,
+            "x": 30.1,
+            "kind": "wood",
+            "z": -17.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 47,
+            "x": 23.8,
+            "kind": "wood",
+            "z": -15.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 48,
+            "x": 28.9,
+            "kind": "wood",
+            "z": -12.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 49,
+            "x": 38.4,
+            "kind": "wood",
+            "z": -4.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 50,
+            "x": 35.1,
+            "kind": "wood",
+            "z": -18.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 51,
+            "x": 24.3,
+            "kind": "wood",
+            "z": -19.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 52,
+            "x": 20.5,
+            "kind": "wood",
+            "z": -11.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 53,
+            "x": 28.3,
+            "kind": "wood",
+            "z": 0.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 54,
+            "x": 33.2,
+            "kind": "wood",
+            "z": -19.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 55,
+            "x": 21.5,
+            "kind": "wood",
+            "z": -7.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 56,
+            "x": 40.5,
+            "kind": "wood",
+            "z": -8.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 57,
+            "x": 26.4,
+            "kind": "wood",
+            "z": -1.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 58,
+            "x": 23.7,
+            "kind": "wood",
+            "z": -2.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 59,
+            "x": 19.5,
+            "kind": "wood",
+            "z": -4.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 60,
+            "x": 26.3,
+            "kind": "wood",
+            "z": -13.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 61,
+            "x": 29.6,
+            "kind": "wood",
+            "z": -20.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 62,
+            "x": 18.3,
+            "kind": "wood",
+            "z": -16.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 63,
+            "x": 32.7,
+            "kind": "wood",
+            "z": -17.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 64,
+            "x": 18.3,
+            "kind": "wood",
+            "z": -8.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 65,
+            "x": 16.3,
+            "kind": "wood",
+            "z": -6.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 66,
+            "x": 27.4,
+            "kind": "wood",
+            "z": -21.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 67,
+            "x": 0.4,
+            "kind": "wood",
+            "z": -29.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 68,
+            "x": 1.6,
+            "kind": "wood",
+            "z": -24.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 69,
+            "x": 10.1,
+            "kind": "wood",
+            "z": -36.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 70,
+            "x": -2.8,
+            "kind": "wood",
+            "z": -37.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 71,
+            "x": 6.8,
+            "kind": "wood",
+            "z": -38.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 72,
+            "x": 8.9,
+            "kind": "wood",
+            "z": -29.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 73,
+            "x": 10.1,
+            "kind": "wood",
+            "z": -22.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 74,
+            "x": 11.8,
+            "kind": "wood",
+            "z": -27.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 75,
+            "x": 6.2,
+            "kind": "wood",
+            "z": -42.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 76,
+            "x": 16.9,
+            "kind": "wood",
+            "z": -27.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 77,
+            "x": 6.9,
+            "kind": "wood",
+            "z": -35.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 78,
+            "x": 9.9,
+            "kind": "wood",
+            "z": -42.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 79,
+            "x": 1.2,
+            "kind": "wood",
+            "z": -42.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 80,
+            "x": -3.6,
+            "kind": "wood",
+            "z": -27.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 81,
+            "x": 15.2,
+            "kind": "wood",
+            "z": -38.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 82,
+            "x": 4.6,
+            "kind": "wood",
+            "z": -37.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 83,
+            "x": 8.4,
+            "kind": "wood",
+            "z": -20.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 84,
+            "x": 2.2,
+            "kind": "wood",
+            "z": -33.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 85,
+            "x": 15.8,
+            "kind": "wood",
+            "z": -22.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 86,
+            "x": -1.0,
+            "kind": "wood",
+            "z": -23.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 87,
+            "x": -0.1,
+            "kind": "wood",
+            "z": -37.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 88,
+            "x": 6.3,
+            "kind": "wood",
+            "z": -30.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 89,
+            "x": 25.8,
+            "kind": "wood",
+            "z": -28.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 90,
+            "x": 23.9,
+            "kind": "wood",
+            "z": -34.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 91,
+            "x": 24.8,
+            "kind": "wood",
+            "z": -31.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 92,
+            "x": 29.7,
+            "kind": "wood",
+            "z": -30.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 93,
+            "x": 26.9,
+            "kind": "wood",
+            "z": -26.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 94,
+            "x": 23.0,
+            "kind": "wood",
+            "z": -29.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 95,
+            "x": -35.4,
+            "kind": "wood",
+            "z": 36.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 96,
+            "x": -35.9,
+            "kind": "wood",
+            "z": 42.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 97,
+            "x": -28.3,
+            "kind": "wood",
+            "z": 37.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 98,
+            "x": -34.1,
+            "kind": "wood",
+            "z": 40.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 99,
+            "x": -38.5,
+            "kind": "wood",
+            "z": 43.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 100,
+            "x": -28.3,
+            "kind": "wood",
+            "z": 43.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 101,
+            "x": 17.9,
+            "kind": "wood",
+            "z": 39.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 102,
+            "x": 18.8,
+            "kind": "wood",
+            "z": 36.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 103,
+            "x": 15.7,
+            "kind": "wood",
+            "z": 30.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 104,
+            "x": 15.6,
+            "kind": "wood",
+            "z": 32.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 105,
+            "x": 19.9,
+            "kind": "wood",
+            "z": 29.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 106,
+            "x": 13.1,
+            "kind": "wood",
+            "z": 36.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 107,
+            "x": 33.3,
+            "kind": "wood",
+            "z": 36.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 108,
+            "x": 38.7,
+            "kind": "wood",
+            "z": 41.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 109,
+            "x": 30.8,
+            "kind": "wood",
+            "z": 33.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 110,
+            "x": 35.2,
+            "kind": "wood",
+            "z": 39.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 111,
+            "x": 30.2,
+            "kind": "wood",
+            "z": 35.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 112,
+            "x": 40.2,
+            "kind": "wood",
+            "z": 36.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 113,
+            "x": -26.5,
+            "kind": "wood",
+            "z": 29.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 114,
+            "x": -17.1,
+            "kind": "wood",
+            "z": 29.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 115,
+            "x": -27.3,
+            "kind": "wood",
+            "z": 31.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 116,
+            "x": -22.5,
+            "kind": "wood",
+            "z": 25.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 117,
+            "x": -26.0,
+            "kind": "wood",
+            "z": 25.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 118,
+            "x": -24.0,
+            "kind": "wood",
+            "z": 29.8,
+            "amount": 160,
+            "initial_amount": 160
+          }
+        ],
+        "enemy": {
+          "id": 2,
+          "owner": "enemy",
+          "x": -47.9,
+          "progress": 100,
+          "z": 6.9,
+          "hp": 250,
+          "max_hp": 250
+        },
+        "map_radius": 52.0
+      },
+      "input_seed": 42
+    },
+    {
+      "state": {
+        "seed": 91,
+        "resources": [
+          {
+            "id": 1,
+            "x": 14.0,
+            "kind": "stone",
+            "z": -12.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 2,
+            "x": -14.0,
+            "kind": "gold",
+            "z": 12.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 3,
+            "x": 21.0,
+            "kind": "stone",
+            "z": -34.2,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 4,
+            "x": -39.1,
+            "kind": "stone",
+            "z": -22.4,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 5,
+            "x": 34.1,
+            "kind": "stone",
+            "z": -26.4,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 6,
+            "x": 39.9,
+            "kind": "stone",
+            "z": 15.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 7,
+            "x": -33.0,
+            "kind": "stone",
+            "z": 46.6,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 8,
+            "x": 34.3,
+            "kind": "stone",
+            "z": 6.2,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 9,
+            "x": 25.7,
+            "kind": "stone",
+            "z": 5.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 10,
+            "x": 33.3,
+            "kind": "gold",
+            "z": -7.2,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 11,
+            "x": -43.3,
+            "kind": "gold",
+            "z": -0.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 12,
+            "x": 46.0,
+            "kind": "gold",
+            "z": -39.8,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 13,
+            "x": 2.1,
+            "kind": "gold",
+            "z": 24.1,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 14,
+            "x": -28.4,
+            "kind": "gold",
+            "z": 21.9,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 15,
+            "x": 16.2,
+            "kind": "wood",
+            "z": 13.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 16,
+            "x": 19.1,
+            "kind": "wood",
+            "z": 13.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 17,
+            "x": 12.4,
+            "kind": "wood",
+            "z": 10.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 18,
+            "x": 13.9,
+            "kind": "wood",
+            "z": 18.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 19,
+            "x": 17.6,
+            "kind": "wood",
+            "z": 10.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 20,
+            "x": 7.3,
+            "kind": "wood",
+            "z": 16.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 21,
+            "x": 9.7,
+            "kind": "wood",
+            "z": 14.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 22,
+            "x": 14.0,
+            "kind": "wood",
+            "z": 12.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 23,
+            "x": 3.9,
+            "kind": "wood",
+            "z": 39.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 24,
+            "x": -9.1,
+            "kind": "wood",
+            "z": 27.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 25,
+            "x": 7.9,
+            "kind": "wood",
+            "z": 30.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 26,
+            "x": -1.6,
+            "kind": "wood",
+            "z": 18.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 27,
+            "x": 5.3,
+            "kind": "wood",
+            "z": 28.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 28,
+            "x": -4.9,
+            "kind": "wood",
+            "z": 18.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 29,
+            "x": -8.4,
+            "kind": "wood",
+            "z": 21.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 30,
+            "x": -5.7,
+            "kind": "wood",
+            "z": 22.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 31,
+            "x": 0.8,
+            "kind": "wood",
+            "z": 35.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 32,
+            "x": -12.4,
+            "kind": "wood",
+            "z": 35.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 33,
+            "x": 10.3,
+            "kind": "wood",
+            "z": 31.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 34,
+            "x": -4.5,
+            "kind": "wood",
+            "z": 36.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 35,
+            "x": -12.0,
+            "kind": "wood",
+            "z": 25.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 36,
+            "x": -9.2,
+            "kind": "wood",
+            "z": 39.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 37,
+            "x": -2.0,
+            "kind": "wood",
+            "z": 30.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 38,
+            "x": -8.9,
+            "kind": "wood",
+            "z": 29.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 39,
+            "x": -6.8,
+            "kind": "wood",
+            "z": 26.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 40,
+            "x": -4.4,
+            "kind": "wood",
+            "z": 28.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 41,
+            "x": -13.7,
+            "kind": "wood",
+            "z": 27.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 42,
+            "x": 2.7,
+            "kind": "wood",
+            "z": 18.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 43,
+            "x": 8.8,
+            "kind": "wood",
+            "z": 27.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 44,
+            "x": 5.7,
+            "kind": "wood",
+            "z": 36.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 45,
+            "x": -1.4,
+            "kind": "wood",
+            "z": -14.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 46,
+            "x": 4.4,
+            "kind": "wood",
+            "z": -25.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 47,
+            "x": 8.1,
+            "kind": "wood",
+            "z": -22.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 48,
+            "x": 1.4,
+            "kind": "wood",
+            "z": -18.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 49,
+            "x": -6.9,
+            "kind": "wood",
+            "z": -25.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 50,
+            "x": -4.1,
+            "kind": "wood",
+            "z": -22.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 51,
+            "x": -10.5,
+            "kind": "wood",
+            "z": -26.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 52,
+            "x": -7.2,
+            "kind": "wood",
+            "z": -17.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 53,
+            "x": 10.8,
+            "kind": "wood",
+            "z": -24.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 54,
+            "x": -2.3,
+            "kind": "wood",
+            "z": -30.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 55,
+            "x": -1.3,
+            "kind": "wood",
+            "z": -22.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 56,
+            "x": -10.9,
+            "kind": "wood",
+            "z": -29.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 57,
+            "x": 3.1,
+            "kind": "wood",
+            "z": -30.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 58,
+            "x": -12.1,
+            "kind": "wood",
+            "z": -24.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 59,
+            "x": 9.1,
+            "kind": "wood",
+            "z": -32.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 60,
+            "x": 1.4,
+            "kind": "wood",
+            "z": -38.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 61,
+            "x": 4.9,
+            "kind": "wood",
+            "z": -27.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 62,
+            "x": 3.6,
+            "kind": "wood",
+            "z": -14.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 63,
+            "x": -0.6,
+            "kind": "wood",
+            "z": -34.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 64,
+            "x": -4.2,
+            "kind": "wood",
+            "z": -31.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 65,
+            "x": 0.0,
+            "kind": "wood",
+            "z": -27.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 66,
+            "x": -5.9,
+            "kind": "wood",
+            "z": -20.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 67,
+            "x": -23.5,
+            "kind": "wood",
+            "z": 34.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 68,
+            "x": -24.8,
+            "kind": "wood",
+            "z": 41.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 69,
+            "x": -35.2,
+            "kind": "wood",
+            "z": 35.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 70,
+            "x": -24.3,
+            "kind": "wood",
+            "z": 32.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 71,
+            "x": -19.2,
+            "kind": "wood",
+            "z": 34.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 72,
+            "x": -40.9,
+            "kind": "wood",
+            "z": 27.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 73,
+            "x": -23.8,
+            "kind": "wood",
+            "z": 26.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 74,
+            "x": -28.1,
+            "kind": "wood",
+            "z": 37.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 75,
+            "x": -38.0,
+            "kind": "wood",
+            "z": 32.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 76,
+            "x": -26.4,
+            "kind": "wood",
+            "z": 43.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 77,
+            "x": -29.7,
+            "kind": "wood",
+            "z": 27.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 78,
+            "x": -32.8,
+            "kind": "wood",
+            "z": 33.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 79,
+            "x": -36.2,
+            "kind": "wood",
+            "z": 29.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 80,
+            "x": -30.5,
+            "kind": "wood",
+            "z": 30.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 81,
+            "x": -38.2,
+            "kind": "wood",
+            "z": 40.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 82,
+            "x": -20.6,
+            "kind": "wood",
+            "z": 28.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 83,
+            "x": -27.4,
+            "kind": "wood",
+            "z": 27.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 84,
+            "x": -41.7,
+            "kind": "wood",
+            "z": 35.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 85,
+            "x": -36.2,
+            "kind": "wood",
+            "z": 43.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 86,
+            "x": -23.6,
+            "kind": "wood",
+            "z": 24.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 87,
+            "x": -25.4,
+            "kind": "wood",
+            "z": 37.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 88,
+            "x": -30.5,
+            "kind": "wood",
+            "z": 42.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 89,
+            "x": -15.7,
+            "kind": "wood",
+            "z": -18.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 90,
+            "x": -20.5,
+            "kind": "wood",
+            "z": -24.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 91,
+            "x": -18.5,
+            "kind": "wood",
+            "z": -19.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 92,
+            "x": -14.3,
+            "kind": "wood",
+            "z": -15.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 93,
+            "x": -22.2,
+            "kind": "wood",
+            "z": -19.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 94,
+            "x": -12.6,
+            "kind": "wood",
+            "z": -19.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 95,
+            "x": 25.8,
+            "kind": "wood",
+            "z": 39.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 96,
+            "x": 28.9,
+            "kind": "wood",
+            "z": 31.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 97,
+            "x": 30.8,
+            "kind": "wood",
+            "z": 39.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 98,
+            "x": 27.9,
+            "kind": "wood",
+            "z": 36.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 99,
+            "x": 30.1,
+            "kind": "wood",
+            "z": 43.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 100,
+            "x": 34.1,
+            "kind": "wood",
+            "z": 40.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 101,
+            "x": -30.1,
+            "kind": "wood",
+            "z": 15.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 102,
+            "x": -24.9,
+            "kind": "wood",
+            "z": 9.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 103,
+            "x": -35.9,
+            "kind": "wood",
+            "z": 13.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 104,
+            "x": -34.5,
+            "kind": "wood",
+            "z": 11.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 105,
+            "x": -26.9,
+            "kind": "wood",
+            "z": 7.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 106,
+            "x": -31.0,
+            "kind": "wood",
+            "z": 8.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 107,
+            "x": 20.7,
+            "kind": "wood",
+            "z": -2.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 108,
+            "x": 17.2,
+            "kind": "wood",
+            "z": -2.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 109,
+            "x": 25.6,
+            "kind": "wood",
+            "z": -7.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 110,
+            "x": 19.6,
+            "kind": "wood",
+            "z": -5.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 111,
+            "x": 22.5,
+            "kind": "wood",
+            "z": -12.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 112,
+            "x": 18.6,
+            "kind": "wood",
+            "z": -8.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 113,
+            "x": -29.4,
+            "kind": "wood",
+            "z": -4.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 114,
+            "x": -34.2,
+            "kind": "wood",
+            "z": -5.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 115,
+            "x": -33.2,
+            "kind": "wood",
+            "z": 0.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 116,
+            "x": -27.2,
+            "kind": "wood",
+            "z": -6.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 117,
+            "x": -32.6,
+            "kind": "wood",
+            "z": -2.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 118,
+            "x": -30.2,
+            "kind": "wood",
+            "z": 3.2,
+            "amount": 160,
+            "initial_amount": 160
+          }
+        ],
+        "enemy": {
+          "id": 2,
+          "owner": "enemy",
+          "x": -47.8,
+          "progress": 100,
+          "z": 22.8,
+          "hp": 250,
+          "max_hp": 250
+        },
+        "map_radius": 52.0
+      },
+      "input_seed": 91
+    },
+    {
+      "state": {
+        "seed": 12345,
+        "resources": [
+          {
+            "id": 1,
+            "x": 14.0,
+            "kind": "stone",
+            "z": -12.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 2,
+            "x": -14.0,
+            "kind": "gold",
+            "z": 12.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 3,
+            "x": -8.2,
+            "kind": "stone",
+            "z": 20.7,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 4,
+            "x": -11.6,
+            "kind": "stone",
+            "z": -8.1,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 5,
+            "x": 7.2,
+            "kind": "stone",
+            "z": 15.2,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 6,
+            "x": -3.1,
+            "kind": "stone",
+            "z": -45.7,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 7,
+            "x": 11.8,
+            "kind": "stone",
+            "z": -37.6,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 8,
+            "x": -24.7,
+            "kind": "stone",
+            "z": -38.4,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 9,
+            "x": -42.7,
+            "kind": "stone",
+            "z": -17.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 10,
+            "x": -39.1,
+            "kind": "gold",
+            "z": 29.8,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 11,
+            "x": 21.4,
+            "kind": "gold",
+            "z": 9.2,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 12,
+            "x": -18.9,
+            "kind": "gold",
+            "z": -21.7,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 13,
+            "x": -5.6,
+            "kind": "gold",
+            "z": -35.1,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 14,
+            "x": -11.2,
+            "kind": "gold",
+            "z": 33.2,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 15,
+            "x": 14.2,
+            "kind": "wood",
+            "z": 18.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 16,
+            "x": 12.3,
+            "kind": "wood",
+            "z": 6.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 17,
+            "x": 6.8,
+            "kind": "wood",
+            "z": 9.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 18,
+            "x": 12.0,
+            "kind": "wood",
+            "z": 14.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 19,
+            "x": 12.3,
+            "kind": "wood",
+            "z": 17.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 20,
+            "x": 15.5,
+            "kind": "wood",
+            "z": 13.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 21,
+            "x": 17.2,
+            "kind": "wood",
+            "z": 14.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 22,
+            "x": 11.4,
+            "kind": "wood",
+            "z": 8.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 23,
+            "x": 18.9,
+            "kind": "wood",
+            "z": -26.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 24,
+            "x": 32.3,
+            "kind": "wood",
+            "z": -33.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 25,
+            "x": 19.0,
+            "kind": "wood",
+            "z": -29.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 26,
+            "x": 29.5,
+            "kind": "wood",
+            "z": -13.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 27,
+            "x": 20.3,
+            "kind": "wood",
+            "z": -24.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 28,
+            "x": 36.6,
+            "kind": "wood",
+            "z": -18.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 29,
+            "x": 25.1,
+            "kind": "wood",
+            "z": -19.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 30,
+            "x": 32.5,
+            "kind": "wood",
+            "z": -22.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 31,
+            "x": 29.0,
+            "kind": "wood",
+            "z": -29.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 32,
+            "x": 34.5,
+            "kind": "wood",
+            "z": -25.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 33,
+            "x": 23.4,
+            "kind": "wood",
+            "z": -15.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 34,
+            "x": 29.2,
+            "kind": "wood",
+            "z": -22.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 35,
+            "x": 27.5,
+            "kind": "wood",
+            "z": -17.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 36,
+            "x": 24.0,
+            "kind": "wood",
+            "z": -31.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 37,
+            "x": 21.6,
+            "kind": "wood",
+            "z": -21.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 38,
+            "x": 17.4,
+            "kind": "wood",
+            "z": -19.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 39,
+            "x": 16.5,
+            "kind": "wood",
+            "z": -27.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 40,
+            "x": 18.7,
+            "kind": "wood",
+            "z": -22.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 41,
+            "x": 34.6,
+            "kind": "wood",
+            "z": -31.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 42,
+            "x": 38.8,
+            "kind": "wood",
+            "z": -20.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 43,
+            "x": 37.1,
+            "kind": "wood",
+            "z": -31.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 44,
+            "x": 27.0,
+            "kind": "wood",
+            "z": -12.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 45,
+            "x": -11.4,
+            "kind": "wood",
+            "z": 17.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 46,
+            "x": -18.5,
+            "kind": "wood",
+            "z": 22.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 47,
+            "x": -13.4,
+            "kind": "wood",
+            "z": 22.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 48,
+            "x": -13.5,
+            "kind": "wood",
+            "z": 26.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 49,
+            "x": -27.0,
+            "kind": "wood",
+            "z": 19.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 50,
+            "x": -21.1,
+            "kind": "wood",
+            "z": 29.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 51,
+            "x": -26.8,
+            "kind": "wood",
+            "z": 23.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 52,
+            "x": -23.4,
+            "kind": "wood",
+            "z": 30.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 53,
+            "x": -24.1,
+            "kind": "wood",
+            "z": 16.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 54,
+            "x": -23.7,
+            "kind": "wood",
+            "z": 27.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 55,
+            "x": -16.9,
+            "kind": "wood",
+            "z": 33.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 56,
+            "x": -15.7,
+            "kind": "wood",
+            "z": 24.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 57,
+            "x": -22.2,
+            "kind": "wood",
+            "z": 25.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 58,
+            "x": -21.8,
+            "kind": "wood",
+            "z": 37.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 59,
+            "x": -24.7,
+            "kind": "wood",
+            "z": 24.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 60,
+            "x": -14.1,
+            "kind": "wood",
+            "z": 18.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 61,
+            "x": -14.9,
+            "kind": "wood",
+            "z": 29.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 62,
+            "x": -8.2,
+            "kind": "wood",
+            "z": 26.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 63,
+            "x": -26.0,
+            "kind": "wood",
+            "z": 32.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 64,
+            "x": -18.5,
+            "kind": "wood",
+            "z": 37.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 65,
+            "x": -19.7,
+            "kind": "wood",
+            "z": 27.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 66,
+            "x": -23.1,
+            "kind": "wood",
+            "z": 35.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 67,
+            "x": -39.6,
+            "kind": "wood",
+            "z": 11.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 68,
+            "x": -36.8,
+            "kind": "wood",
+            "z": 14.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 69,
+            "x": -26.0,
+            "kind": "wood",
+            "z": 13.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 70,
+            "x": -21.4,
+            "kind": "wood",
+            "z": 11.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 71,
+            "x": -29.2,
+            "kind": "wood",
+            "z": 6.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 72,
+            "x": -39.6,
+            "kind": "wood",
+            "z": 15.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 73,
+            "x": -37.2,
+            "kind": "wood",
+            "z": 12.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 74,
+            "x": -28.7,
+            "kind": "wood",
+            "z": 15.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 75,
+            "x": -34.5,
+            "kind": "wood",
+            "z": -1.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 76,
+            "x": -42.3,
+            "kind": "wood",
+            "z": 5.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 77,
+            "x": -23.0,
+            "kind": "wood",
+            "z": 10.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 78,
+            "x": -34.1,
+            "kind": "wood",
+            "z": 19.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 79,
+            "x": -20.8,
+            "kind": "wood",
+            "z": 7.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 80,
+            "x": -25.6,
+            "kind": "wood",
+            "z": 9.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 81,
+            "x": -34.7,
+            "kind": "wood",
+            "z": 9.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 82,
+            "x": -25.8,
+            "kind": "wood",
+            "z": 2.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 83,
+            "x": -29.6,
+            "kind": "wood",
+            "z": -0.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 84,
+            "x": -37.2,
+            "kind": "wood",
+            "z": 4.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 85,
+            "x": -26.3,
+            "kind": "wood",
+            "z": 6.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 86,
+            "x": -28.8,
+            "kind": "wood",
+            "z": 2.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 87,
+            "x": -33.0,
+            "kind": "wood",
+            "z": 3.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 88,
+            "x": -41.1,
+            "kind": "wood",
+            "z": 8.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 89,
+            "x": 7.9,
+            "kind": "wood",
+            "z": -31.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 90,
+            "x": 8.8,
+            "kind": "wood",
+            "z": -33.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 91,
+            "x": 9.1,
+            "kind": "wood",
+            "z": -28.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 92,
+            "x": 11.4,
+            "kind": "wood",
+            "z": -31.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 93,
+            "x": 6.3,
+            "kind": "wood",
+            "z": -34.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 94,
+            "x": 7.1,
+            "kind": "wood",
+            "z": -37.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 95,
+            "x": 7.4,
+            "kind": "wood",
+            "z": 31.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 96,
+            "x": 11.9,
+            "kind": "wood",
+            "z": 29.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 97,
+            "x": 1.7,
+            "kind": "wood",
+            "z": 32.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 98,
+            "x": 3.2,
+            "kind": "wood",
+            "z": 35.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 99,
+            "x": 4.9,
+            "kind": "wood",
+            "z": 32.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 100,
+            "x": 4.7,
+            "kind": "wood",
+            "z": 37.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 101,
+            "x": -30.3,
+            "kind": "wood",
+            "z": 33.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 102,
+            "x": -36.0,
+            "kind": "wood",
+            "z": 24.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 103,
+            "x": -31.6,
+            "kind": "wood",
+            "z": 28.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 104,
+            "x": -28.4,
+            "kind": "wood",
+            "z": 31.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 105,
+            "x": -32.3,
+            "kind": "wood",
+            "z": 30.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 106,
+            "x": -29.4,
+            "kind": "wood",
+            "z": 24.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 107,
+            "x": 28.7,
+            "kind": "wood",
+            "z": -5.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 108,
+            "x": 32.0,
+            "kind": "wood",
+            "z": -3.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 109,
+            "x": 27.5,
+            "kind": "wood",
+            "z": -3.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 110,
+            "x": 36.5,
+            "kind": "wood",
+            "z": -4.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 111,
+            "x": 29.5,
+            "kind": "wood",
+            "z": 0.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 112,
+            "x": 34.8,
+            "kind": "wood",
+            "z": -2.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 113,
+            "x": -37.5,
+            "kind": "wood",
+            "z": -29.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 114,
+            "x": -38.1,
+            "kind": "wood",
+            "z": -34.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 115,
+            "x": -40.2,
+            "kind": "wood",
+            "z": -36.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 116,
+            "x": -34.2,
+            "kind": "wood",
+            "z": -37.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 117,
+            "x": -34.9,
+            "kind": "wood",
+            "z": -29.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 118,
+            "x": -41.4,
+            "kind": "wood",
+            "z": -29.0,
+            "amount": 160,
+            "initial_amount": 160
+          }
+        ],
+        "enemy": {
+          "id": 2,
+          "owner": "enemy",
+          "x": 19.0,
+          "progress": 100,
+          "z": 42.4,
+          "hp": 250,
+          "max_hp": 250
+        },
+        "map_radius": 52.0
+      },
+      "input_seed": 12345
+    },
+    {
+      "state": {
+        "seed": 2147483645,
+        "resources": [
+          {
+            "id": 1,
+            "x": 14.0,
+            "kind": "stone",
+            "z": -12.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 2,
+            "x": -14.0,
+            "kind": "gold",
+            "z": 12.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 3,
+            "x": 27.9,
+            "kind": "stone",
+            "z": -26.6,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 4,
+            "x": -41.0,
+            "kind": "stone",
+            "z": 11.3,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 5,
+            "x": 44.2,
+            "kind": "stone",
+            "z": -27.8,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 6,
+            "x": 30.2,
+            "kind": "stone",
+            "z": 35.6,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 7,
+            "x": 31.5,
+            "kind": "stone",
+            "z": -11.2,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 8,
+            "x": 29.7,
+            "kind": "stone",
+            "z": 44.8,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 9,
+            "x": -23.8,
+            "kind": "stone",
+            "z": -46.1,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 10,
+            "x": 4.5,
+            "kind": "gold",
+            "z": -40.7,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 11,
+            "x": -8.9,
+            "kind": "gold",
+            "z": -33.1,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 12,
+            "x": -28.1,
+            "kind": "gold",
+            "z": 18.2,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 13,
+            "x": 16.0,
+            "kind": "gold",
+            "z": -20.3,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 14,
+            "x": -29.5,
+            "kind": "gold",
+            "z": -8.3,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 15,
+            "x": 7.4,
+            "kind": "wood",
+            "z": 8.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 16,
+            "x": 11.2,
+            "kind": "wood",
+            "z": 20.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 17,
+            "x": 8.6,
+            "kind": "wood",
+            "z": 11.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 18,
+            "x": 14.8,
+            "kind": "wood",
+            "z": 19.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 19,
+            "x": 17.7,
+            "kind": "wood",
+            "z": 17.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 20,
+            "x": 17.2,
+            "kind": "wood",
+            "z": 7.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 21,
+            "x": 17.5,
+            "kind": "wood",
+            "z": 10.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 22,
+            "x": 5.7,
+            "kind": "wood",
+            "z": 12.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 23,
+            "x": -17.1,
+            "kind": "wood",
+            "z": -17.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 24,
+            "x": -23.1,
+            "kind": "wood",
+            "z": -26.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 25,
+            "x": -19.6,
+            "kind": "wood",
+            "z": -18.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 26,
+            "x": -17.9,
+            "kind": "wood",
+            "z": -12.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 27,
+            "x": -29.8,
+            "kind": "wood",
+            "z": -29.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 28,
+            "x": -22.7,
+            "kind": "wood",
+            "z": -17.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 29,
+            "x": -18.9,
+            "kind": "wood",
+            "z": -28.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 30,
+            "x": -20.7,
+            "kind": "wood",
+            "z": -22.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 31,
+            "x": -28.1,
+            "kind": "wood",
+            "z": -14.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 32,
+            "x": -33.0,
+            "kind": "wood",
+            "z": -23.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 33,
+            "x": -23.1,
+            "kind": "wood",
+            "z": -23.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 34,
+            "x": -33.0,
+            "kind": "wood",
+            "z": -14.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 35,
+            "x": -20.6,
+            "kind": "wood",
+            "z": -16.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 36,
+            "x": -15.7,
+            "kind": "wood",
+            "z": -21.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 37,
+            "x": -23.5,
+            "kind": "wood",
+            "z": -13.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 38,
+            "x": -25.4,
+            "kind": "wood",
+            "z": -17.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 39,
+            "x": -32.9,
+            "kind": "wood",
+            "z": -25.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 40,
+            "x": -17.5,
+            "kind": "wood",
+            "z": -24.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 41,
+            "x": -27.4,
+            "kind": "wood",
+            "z": -24.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 42,
+            "x": -27.9,
+            "kind": "wood",
+            "z": -33.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 43,
+            "x": -24.3,
+            "kind": "wood",
+            "z": -31.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 44,
+            "x": -25.0,
+            "kind": "wood",
+            "z": -24.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 45,
+            "x": -23.5,
+            "kind": "wood",
+            "z": 40.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 46,
+            "x": -31.4,
+            "kind": "wood",
+            "z": 25.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 47,
+            "x": -36.6,
+            "kind": "wood",
+            "z": 25.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 48,
+            "x": -24.8,
+            "kind": "wood",
+            "z": 30.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 49,
+            "x": -32.7,
+            "kind": "wood",
+            "z": 19.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 50,
+            "x": -33.6,
+            "kind": "wood",
+            "z": 38.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 51,
+            "x": -18.0,
+            "kind": "wood",
+            "z": 26.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 52,
+            "x": -30.0,
+            "kind": "wood",
+            "z": 30.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 53,
+            "x": -32.7,
+            "kind": "wood",
+            "z": 35.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 54,
+            "x": -38.8,
+            "kind": "wood",
+            "z": 29.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 55,
+            "x": -24.0,
+            "kind": "wood",
+            "z": 21.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 56,
+            "x": -15.5,
+            "kind": "wood",
+            "z": 25.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 57,
+            "x": -26.7,
+            "kind": "wood",
+            "z": 33.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 58,
+            "x": -30.6,
+            "kind": "wood",
+            "z": 38.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 59,
+            "x": -23.3,
+            "kind": "wood",
+            "z": 25.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 60,
+            "x": -34.1,
+            "kind": "wood",
+            "z": 32.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 61,
+            "x": -16.9,
+            "kind": "wood",
+            "z": 28.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 62,
+            "x": -28.0,
+            "kind": "wood",
+            "z": 36.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 63,
+            "x": -36.3,
+            "kind": "wood",
+            "z": 34.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 64,
+            "x": -31.4,
+            "kind": "wood",
+            "z": 33.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 65,
+            "x": -19.8,
+            "kind": "wood",
+            "z": 32.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 66,
+            "x": -21.5,
+            "kind": "wood",
+            "z": 18.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 67,
+            "x": -22.6,
+            "kind": "wood",
+            "z": 9.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 68,
+            "x": -25.3,
+            "kind": "wood",
+            "z": 11.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 69,
+            "x": -28.6,
+            "kind": "wood",
+            "z": 7.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 70,
+            "x": -24.3,
+            "kind": "wood",
+            "z": -5.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 71,
+            "x": -36.3,
+            "kind": "wood",
+            "z": 0.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 72,
+            "x": -21.6,
+            "kind": "wood",
+            "z": 6.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 73,
+            "x": -33.9,
+            "kind": "wood",
+            "z": 10.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 74,
+            "x": -34.5,
+            "kind": "wood",
+            "z": 13.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 75,
+            "x": -34.6,
+            "kind": "wood",
+            "z": -1.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 76,
+            "x": -19.4,
+            "kind": "wood",
+            "z": 1.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 77,
+            "x": -31.5,
+            "kind": "wood",
+            "z": 3.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 78,
+            "x": -20.0,
+            "kind": "wood",
+            "z": -4.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 79,
+            "x": -24.0,
+            "kind": "wood",
+            "z": 6.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 80,
+            "x": -28.0,
+            "kind": "wood",
+            "z": -3.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 81,
+            "x": -18.0,
+            "kind": "wood",
+            "z": -0.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 82,
+            "x": -34.0,
+            "kind": "wood",
+            "z": 7.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 83,
+            "x": -25.9,
+            "kind": "wood",
+            "z": 2.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 84,
+            "x": -29.7,
+            "kind": "wood",
+            "z": 11.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 85,
+            "x": -16.1,
+            "kind": "wood",
+            "z": 7.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 86,
+            "x": -22.5,
+            "kind": "wood",
+            "z": 3.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 87,
+            "x": -23.4,
+            "kind": "wood",
+            "z": -0.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 88,
+            "x": -37.4,
+            "kind": "wood",
+            "z": 4.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 89,
+            "x": -15.1,
+            "kind": "wood",
+            "z": 21.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 90,
+            "x": -13.9,
+            "kind": "wood",
+            "z": 18.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 91,
+            "x": -22.4,
+            "kind": "wood",
+            "z": 14.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 92,
+            "x": -21.7,
+            "kind": "wood",
+            "z": 21.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 93,
+            "x": -18.2,
+            "kind": "wood",
+            "z": 21.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 94,
+            "x": -19.6,
+            "kind": "wood",
+            "z": 24.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 95,
+            "x": 23.5,
+            "kind": "wood",
+            "z": -42.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 96,
+            "x": 22.3,
+            "kind": "wood",
+            "z": -36.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 97,
+            "x": 31.9,
+            "kind": "wood",
+            "z": -40.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 98,
+            "x": 25.8,
+            "kind": "wood",
+            "z": -34.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 99,
+            "x": 24.0,
+            "kind": "wood",
+            "z": -40.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 100,
+            "x": 29.1,
+            "kind": "wood",
+            "z": -35.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 101,
+            "x": 21.5,
+            "kind": "wood",
+            "z": -14.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 102,
+            "x": 20.1,
+            "kind": "wood",
+            "z": -16.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 103,
+            "x": 22.6,
+            "kind": "wood",
+            "z": -17.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 104,
+            "x": 11.6,
+            "kind": "wood",
+            "z": -17.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 105,
+            "x": 20.3,
+            "kind": "wood",
+            "z": -12.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 106,
+            "x": 18.1,
+            "kind": "wood",
+            "z": -14.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 107,
+            "x": -38.3,
+            "kind": "wood",
+            "z": -8.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 108,
+            "x": -31.6,
+            "kind": "wood",
+            "z": -4.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 109,
+            "x": -33.9,
+            "kind": "wood",
+            "z": -5.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 110,
+            "x": -35.1,
+            "kind": "wood",
+            "z": -9.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 111,
+            "x": -36.4,
+            "kind": "wood",
+            "z": -4.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 112,
+            "x": -34.6,
+            "kind": "wood",
+            "z": -12.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 113,
+            "x": -4.2,
+            "kind": "wood",
+            "z": -23.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 114,
+            "x": -1.7,
+            "kind": "wood",
+            "z": -24.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 115,
+            "x": 4.6,
+            "kind": "wood",
+            "z": -27.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 116,
+            "x": 3.1,
+            "kind": "wood",
+            "z": -21.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 117,
+            "x": -1.3,
+            "kind": "wood",
+            "z": -17.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 118,
+            "x": 1.0,
+            "kind": "wood",
+            "z": -26.8,
+            "amount": 160,
+            "initial_amount": 160
+          }
+        ],
+        "enemy": {
+          "id": 2,
+          "owner": "enemy",
+          "x": 48.0,
+          "progress": 100,
+          "z": 31.7,
+          "hp": 250,
+          "max_hp": 250
+        },
+        "map_radius": 52.0
+      },
+      "input_seed": 2147483645
+    },
+    {
+      "state": {
+        "seed": 1,
+        "resources": [
+          {
+            "id": 1,
+            "x": 14.0,
+            "kind": "stone",
+            "z": -12.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 2,
+            "x": -14.0,
+            "kind": "gold",
+            "z": 12.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 3,
+            "x": 9.5,
+            "kind": "stone",
+            "z": 36.8,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 4,
+            "x": 44.0,
+            "kind": "stone",
+            "z": -29.2,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 5,
+            "x": -22.3,
+            "kind": "stone",
+            "z": 22.9,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 6,
+            "x": -38.6,
+            "kind": "stone",
+            "z": 5.7,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 7,
+            "x": 35.4,
+            "kind": "stone",
+            "z": 46.5,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 8,
+            "x": 21.3,
+            "kind": "stone",
+            "z": 43.9,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 9,
+            "x": -19.1,
+            "kind": "stone",
+            "z": -7.0,
+            "amount": 480,
+            "initial_amount": 480
+          },
+          {
+            "id": 10,
+            "x": 37.6,
+            "kind": "gold",
+            "z": 14.4,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 11,
+            "x": -31.5,
+            "kind": "gold",
+            "z": 33.7,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 12,
+            "x": 38.2,
+            "kind": "gold",
+            "z": -19.4,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 13,
+            "x": 41.0,
+            "kind": "gold",
+            "z": -8.0,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 14,
+            "x": -18.0,
+            "kind": "gold",
+            "z": 1.4,
+            "amount": 520,
+            "initial_amount": 520
+          },
+          {
+            "id": 15,
+            "x": 11.4,
+            "kind": "wood",
+            "z": 17.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 16,
+            "x": 15.8,
+            "kind": "wood",
+            "z": 13.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 17,
+            "x": 14.4,
+            "kind": "wood",
+            "z": 6.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 18,
+            "x": 14.5,
+            "kind": "wood",
+            "z": 18.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 19,
+            "x": 8.9,
+            "kind": "wood",
+            "z": 17.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 20,
+            "x": 16.6,
+            "kind": "wood",
+            "z": 10.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 21,
+            "x": 12.1,
+            "kind": "wood",
+            "z": 11.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 22,
+            "x": 7.4,
+            "kind": "wood",
+            "z": 8.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 23,
+            "x": -3.9,
+            "kind": "wood",
+            "z": -32.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 24,
+            "x": -2.0,
+            "kind": "wood",
+            "z": -27.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 25,
+            "x": 4.3,
+            "kind": "wood",
+            "z": -34.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 26,
+            "x": -11.7,
+            "kind": "wood",
+            "z": -39.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 27,
+            "x": -1.1,
+            "kind": "wood",
+            "z": -29.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 28,
+            "x": -12.7,
+            "kind": "wood",
+            "z": -37.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 29,
+            "x": 3.5,
+            "kind": "wood",
+            "z": -29.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 30,
+            "x": 5.9,
+            "kind": "wood",
+            "z": -37.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 31,
+            "x": -6.6,
+            "kind": "wood",
+            "z": -41.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 32,
+            "x": -3.0,
+            "kind": "wood",
+            "z": -42.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 33,
+            "x": -11.3,
+            "kind": "wood",
+            "z": -29.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 34,
+            "x": -13.6,
+            "kind": "wood",
+            "z": -28.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 35,
+            "x": -12.2,
+            "kind": "wood",
+            "z": -26.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 36,
+            "x": -7.4,
+            "kind": "wood",
+            "z": -25.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 37,
+            "x": 0.8,
+            "kind": "wood",
+            "z": -36.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 38,
+            "x": 3.0,
+            "kind": "wood",
+            "z": -40.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 39,
+            "x": -1.9,
+            "kind": "wood",
+            "z": -24.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 40,
+            "x": 3.1,
+            "kind": "wood",
+            "z": -24.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 41,
+            "x": 4.7,
+            "kind": "wood",
+            "z": -31.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 42,
+            "x": -10.9,
+            "kind": "wood",
+            "z": -32.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 43,
+            "x": -10.6,
+            "kind": "wood",
+            "z": -24.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 44,
+            "x": -5.6,
+            "kind": "wood",
+            "z": -19.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 45,
+            "x": 24.5,
+            "kind": "wood",
+            "z": -27.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 46,
+            "x": 34.4,
+            "kind": "wood",
+            "z": -16.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 47,
+            "x": 15.2,
+            "kind": "wood",
+            "z": -17.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 48,
+            "x": 31.6,
+            "kind": "wood",
+            "z": -22.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 49,
+            "x": 21.7,
+            "kind": "wood",
+            "z": -22.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 50,
+            "x": 19.8,
+            "kind": "wood",
+            "z": -6.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 51,
+            "x": 18.4,
+            "kind": "wood",
+            "z": -24.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 52,
+            "x": 32.2,
+            "kind": "wood",
+            "z": -14.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 53,
+            "x": 27.4,
+            "kind": "wood",
+            "z": -29.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 54,
+            "x": 23.6,
+            "kind": "wood",
+            "z": -9.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 55,
+            "x": 29.1,
+            "kind": "wood",
+            "z": -7.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 56,
+            "x": 29.3,
+            "kind": "wood",
+            "z": -25.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 57,
+            "x": 18.7,
+            "kind": "wood",
+            "z": -16.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 58,
+            "x": 15.1,
+            "kind": "wood",
+            "z": -22.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 59,
+            "x": 27.3,
+            "kind": "wood",
+            "z": -20.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 60,
+            "x": 24.4,
+            "kind": "wood",
+            "z": -23.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 61,
+            "x": 29.9,
+            "kind": "wood",
+            "z": -14.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 62,
+            "x": 21.6,
+            "kind": "wood",
+            "z": -26.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 63,
+            "x": 19.1,
+            "kind": "wood",
+            "z": -13.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 64,
+            "x": 16.8,
+            "kind": "wood",
+            "z": -19.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 65,
+            "x": 15.2,
+            "kind": "wood",
+            "z": -25.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 66,
+            "x": 30.7,
+            "kind": "wood",
+            "z": -12.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 67,
+            "x": 35.6,
+            "kind": "wood",
+            "z": 25.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 68,
+            "x": 29.2,
+            "kind": "wood",
+            "z": 36.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 69,
+            "x": 22.0,
+            "kind": "wood",
+            "z": 27.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 70,
+            "x": 28.0,
+            "kind": "wood",
+            "z": 27.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 71,
+            "x": 22.3,
+            "kind": "wood",
+            "z": 30.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 72,
+            "x": 32.9,
+            "kind": "wood",
+            "z": 29.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 73,
+            "x": 24.3,
+            "kind": "wood",
+            "z": 38.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 74,
+            "x": 29.9,
+            "kind": "wood",
+            "z": 33.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 75,
+            "x": 26.3,
+            "kind": "wood",
+            "z": 43.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 76,
+            "x": 32.8,
+            "kind": "wood",
+            "z": 41.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 77,
+            "x": 41.8,
+            "kind": "wood",
+            "z": 37.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 78,
+            "x": 37.7,
+            "kind": "wood",
+            "z": 27.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 79,
+            "x": 39.6,
+            "kind": "wood",
+            "z": 23.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 80,
+            "x": 33.1,
+            "kind": "wood",
+            "z": 34.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 81,
+            "x": 29.7,
+            "kind": "wood",
+            "z": 22.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 82,
+            "x": 24.0,
+            "kind": "wood",
+            "z": 29.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 83,
+            "x": 42.6,
+            "kind": "wood",
+            "z": 28.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 84,
+            "x": 31.0,
+            "kind": "wood",
+            "z": 39.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 85,
+            "x": 42.6,
+            "kind": "wood",
+            "z": 32.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 86,
+            "x": 21.8,
+            "kind": "wood",
+            "z": 35.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 87,
+            "x": 33.2,
+            "kind": "wood",
+            "z": 38.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 88,
+            "x": 35.9,
+            "kind": "wood",
+            "z": 36.6,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 89,
+            "x": 16.5,
+            "kind": "wood",
+            "z": -37.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 90,
+            "x": 14.2,
+            "kind": "wood",
+            "z": -37.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 91,
+            "x": 12.3,
+            "kind": "wood",
+            "z": -39.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 92,
+            "x": 17.2,
+            "kind": "wood",
+            "z": -34.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 93,
+            "x": 21.2,
+            "kind": "wood",
+            "z": -40.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 94,
+            "x": 17.4,
+            "kind": "wood",
+            "z": -41.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 95,
+            "x": -24.5,
+            "kind": "wood",
+            "z": -3.7,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 96,
+            "x": -27.2,
+            "kind": "wood",
+            "z": -4.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 97,
+            "x": -25.2,
+            "kind": "wood",
+            "z": 7.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 98,
+            "x": -28.6,
+            "kind": "wood",
+            "z": -0.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 99,
+            "x": -32.3,
+            "kind": "wood",
+            "z": -0.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 100,
+            "x": -22.0,
+            "kind": "wood",
+            "z": 4.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 101,
+            "x": -31.3,
+            "kind": "wood",
+            "z": 24.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 102,
+            "x": -23.5,
+            "kind": "wood",
+            "z": 29.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 103,
+            "x": -28.9,
+            "kind": "wood",
+            "z": 27.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 104,
+            "x": -25.9,
+            "kind": "wood",
+            "z": 27.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 105,
+            "x": -25.2,
+            "kind": "wood",
+            "z": 33.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 106,
+            "x": -28.9,
+            "kind": "wood",
+            "z": 23.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 107,
+            "x": 16.9,
+            "kind": "wood",
+            "z": 2.3,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 108,
+            "x": 18.2,
+            "kind": "wood",
+            "z": 5.2,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 109,
+            "x": 20.1,
+            "kind": "wood",
+            "z": -1.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 110,
+            "x": 25.8,
+            "kind": "wood",
+            "z": -0.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 111,
+            "x": 25.0,
+            "kind": "wood",
+            "z": -3.8,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 112,
+            "x": 24.0,
+            "kind": "wood",
+            "z": 1.1,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 113,
+            "x": -15.9,
+            "kind": "wood",
+            "z": 44.5,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 114,
+            "x": -18.5,
+            "kind": "wood",
+            "z": 43.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 115,
+            "x": -16.9,
+            "kind": "wood",
+            "z": 34.9,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 116,
+            "x": -15.4,
+            "kind": "wood",
+            "z": 41.0,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 117,
+            "x": -20.8,
+            "kind": "wood",
+            "z": 35.4,
+            "amount": 160,
+            "initial_amount": 160
+          },
+          {
+            "id": 118,
+            "x": -15.5,
+            "kind": "wood",
+            "z": 37.6,
+            "amount": 160,
+            "initial_amount": 160
+          }
+        ],
+        "enemy": {
+          "id": 2,
+          "owner": "enemy",
+          "x": -48.0,
+          "progress": 100,
+          "z": -39.8,
+          "hp": 250,
+          "max_hp": 250
+        },
+        "map_radius": 52.0
+      },
+      "input_seed": 2147483646
+    }
+  ],
+  "source": "Legacy Elixir World opening maps; exact KC3/browser parity"
+}

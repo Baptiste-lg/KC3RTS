@@ -2,23 +2,23 @@
 
 A KC3 RTS project with a browser prototype, a persistent KC3 rules worker,
 an Elixir/Phoenix development server and a TypeScript/Three.js client.
-The large isometric map starts with a town center and three villagers. Its
-terrain, buildings, trees, rocks and villagers are pixel art drawn as flat
-textures and camera-facing sprites. Wood grows in a starter grove, five small groves and three larger forests.
-Stone and gold are sparse, high-capacity deposits; one of each starts near the town center.
-Their artwork and click targets are 1.5 times larger than before, while their
-resource reserves stay the same. You select villagers and give them
-orders to move, gather, build another town center or attack a passive enemy base.
-Villagers have circular hitboxes and steer around one another; recruitment
-finds free ground around a town center.
-Units and buildings have hit points. Destroying the enemy base wins the match.
+An overhead island starts with a town center and three villagers. Original
+procedural pixel art supplies coastlines, sand, meadow, grass, woodland and
+small buildings. The minimap uses the same seeded terrain. Geography is visual:
+legal movement bounds and resource placement remain explicit simulation rules.
 
-All artwork is generated in code. Villagers use tiny four-pixel-high figures
-that turn left or right as they move; their clothing palette changes with each
-match seed. They travel in large hops, roughly one per metre, and lunge from
-the edge of resources or the enemy base when an
-action lands. Attack lunges follow each unit's attack interval. An order marker
-appears immediately when you right-click a target.
+Select workers to move, gather wood/stone/gold, build another center or attack
+the passive enemy base. **Auto work (L)** lets selected workers choose resources
+according to stocks, distance and current assignments, deliver cargo, and help
+unfinished centers. With no workers selected, it applies to the whole village.
+Workers begin under manual control. Direct orders and **Stop (X)** disable their
+autonomy while preserving cargo. No purchases or attacks happen automatically.
+Destroying the enemy base wins the match.
+
+Villagers turn in four directions, carry visible goods and animate their work.
+Units steer around each other; recruitment finds free ground around a center.
+Health bars appear for selected or damaged entities. All artwork is generated
+in code and remains original to this project.
 
 ## Play now: offline solo prototype
 
@@ -30,9 +30,24 @@ Pages executes its solo rules in the browser. The local Phoenix game executes
 its playable rules in Elixir. The KC3 rules worker has its own executable
 integration tests and is not the engine for either playable mode.
 
-![Seed 12345 opening with separated villagers](docs/screenshots/opening-hitbox-seed-12345-1366x768.png)
+![Overhead settlement, seed 12345](docs/screenshots/living-world-opening-1366x768.png)
 
 ## Play locally
+
+For solo play without a server:
+
+```sh
+cd web
+npm ci
+npm run dev:solo
+```
+
+Open <http://127.0.0.1:5173/>. **Menu** opens the field guide and pauses the
+solo simulation. It includes graphics quality, text size, replay of the current
+map and a fresh map. Switching tabs also pauses solo until you resume. In
+server mode, the menu explicitly says that the match continues.
+
+For the Phoenix server mode:
 
 Requirements: Elixir 1.20 with Erlang/OTP 28, Node.js 22.12 or newer, and npm.
 
@@ -69,6 +84,12 @@ to recruit a villager for 5 wood and 5 gold. Select one or more villagers and
 press **B** or the construction button, then click free ground to place a town
 center for 25 wood and 15 stone. Villagers carry up to 5 units and deliver to
 the nearest completed town center. Press **X** to stop selected villagers.
+**I** selects and centers the next idle villager; **Home** returns to the town
+center. **O** or **Give order** lets you tap a destination or target, and touch
+drag pans the map. **Escape** cancels placement/order mode, then selection,
+then opens the field guide. Construction progress and resource shortfalls are
+shown beside contextual actions. A completed match opens the result screen.
+The minimap supports click, drag and focused arrow-key navigation.
 **WASD**, arrow keys or the screen edges pan the camera; the mouse wheel zooms. Click the
 mini-map to center the camera elsewhere. The command panel shows the selected
 unit's health, current order and cargo. Each new match uses a fresh map seed,
@@ -84,6 +105,7 @@ Run the same checks as CI from the repository root:
 ```sh
 cd server
 mix format --check-formatted
+mix hex.audit
 mix credo --strict
 mix test
 cd ../web
@@ -97,7 +119,8 @@ npm run smoke:pages
 ```
 
 The browser smoke command starts both services and headless Chrome, then checks
-the live WebGL map, WebSocket connection, recruitment and ordered wood delivery.
+the live WebGL map, WebSocket connection, recruitment, manual/autonomous
+delivery, manual override, responsive controls and graphics recovery.
 Chrome or Chromium is required for both smoke commands; set `KC3RTS_CHROME` to its
 executable if it is outside the common system paths. `smoke:pages` builds the
 static site at `/KC3RTS/` and checks the solo play loop without Phoenix.
@@ -118,16 +141,17 @@ and its pinned submodules into ignored `.toolchain/`. It also builds pinned
 On Ubuntu 26.04 its system build prerequisites are `build-essential`,
 `clang`, `libtool-bin`, `libffi-dev`, `libbsd-dev`, `libevent-dev`,
 `libgit2-dev`, `libtls-dev`, `pkg-config`, `ruby` and `git`. CI builds the same
-commit from a clean checkout. The KC3 worker owns one match's stockpile,
-construction reservation and progress,
-recruitment checks, tick and revision.
+commit from a clean checkout. The separate KC3 worker owns the seeded map,
+recruitment, movement, gathering/delivery, construction, combat and victory.
+Its ruleset 4 state and commands, including optional worker autonomy, match
+the Elixir and browser implementations in shared replays.
 
 ## Architecture
 
-- `kc3/worker.kc3`: a persistent one-match rules worker. It validates initial
-  stockpile, building costs and location, construction progress, recruitment,
-  player slot and revision. `KC3Worker` starts and monitors it through a bounded
-  Elixir port. Its state is separate from the currently playable modes.
+- `kc3/`: pure deterministic gameplay (`game.kc3`), unit movement (`units.kc3`),
+  autonomous work (`autonomy.kc3`), map generation and a persistent JSON worker. `KC3Worker` starts and monitors
+  it through a bounded Elixir port. Its state is separate from the currently
+  playable modes.
 - `server/`: playable Elixir simulation and Phoenix WebSocket endpoint.
 - `web/`: TypeScript client, Vite development server and Three.js renderer.
 - GitHub Pages serves the static browser build with a local deterministic
@@ -136,12 +160,16 @@ recruitment checks, tick and revision.
 - Rust is reserved for operations shown by profiling to exceed the simulation
   tick budget.
 
-`fixtures/parity_v3.json` compares complete current Elixir and browser states
-for five seeded command streams, including crowded movement, depletion and
-invalid input. The measured test suites cover 92.53% of server cover points with
-KC3 enabled and 95.77% of browser statements; CI enforces coverage floors.
+`fixtures/parity_v4.json` compares complete KC3, Elixir and browser states
+for ten seeded command streams: crowded movement, depletion, changing cargo,
+construction, nearby delivery, combat, autonomous work and manual overrides.
+Coordinates use the existing six-decimal replay comparison. `fixtures/maps_v1.json` additionally compares six complete opening
+maps across KC3, Elixir and TypeScript. The browser suite passes 67 tests with
+94.35% statement coverage; CI enforces coverage floors and audits locked server
+dependencies. See [the KC3 continuation record](docs/KC3_GAME_MIGRATION_2026-12-30.md)
+for the new checks, measurements and remaining migration work.
 
-Known limitations: no opposing army or AI, no food or population, no pathfinding
+Known limitations: no opposing army or opponent AI, no food or population, no pathfinding
 around buildings or resources, no saved match recovery, and no online
 multiplayer. Unit steering prevents overlap but can still stall in dense crowds.
 The network mode now uses isolated guest matches, revisioned command replies,
@@ -150,6 +178,9 @@ instead of restarting with a different state. The playable rules are still in
 Elixir; this is not yet a KC3-backed public demo.
 See [PLAN.md](PLAN.md) for the ordered roadmap and
 [KC3 architecture notes](docs/KC3_ARCHITECTURE.md) for the proven boundary.
+The [art direction](docs/ART_DIRECTION.md), [autonomy rules](docs/BALANCE_V1.md) and
+[overhead village record](docs/LIVING_WORLD_2026-12-30.md) describe the current
+visuals, verified behavior and remaining roadmap work.
 The [visual baseline](docs/VISUAL_BASELINE.md) and
 [performance baseline](docs/PERFORMANCE.md) record current limitations and
 repeatable measurements.

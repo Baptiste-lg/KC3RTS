@@ -23,7 +23,7 @@ function setHealth(bar: Group, hp: number, max: number): void {
   const fill = bar.getObjectByName("fill") as Sprite;
   const width = bar.userData.width as number;
   const ratio = Math.max(0, hp / max); fill.scale.x = width * ratio; fill.position.x = (ratio - 1) * width / 2;
-  bar.visible = true;
+  bar.userData.damaged = hp < max; bar.visible = bar.userData.damaged as boolean;
 }
 function disposeGroup(group: Group): void {
   group.traverse((object) => {
@@ -38,7 +38,7 @@ export class SceneModel {
   private readonly resources = new Map<number, Group>();
   private readonly buildings = new Map<number, BuildingVisual>();
   private readonly villagers = new Map<number, VillagerVisual>();
-  constructor(snapshot: WorldSnapshot) { this.tick = snapshot.tick; this.root.add(createGround(snapshot.map_radius)); this.update(snapshot); }
+  constructor(snapshot: WorldSnapshot) { this.tick = snapshot.tick; this.root.add(createGround(snapshot.map_radius, snapshot.seed)); this.update(snapshot); }
   private actionFor(v: Villager, snapshot: WorldSnapshot): ActionTarget | null {
     const order = v.order;
     if (order?.kind === "gather" && v.cargo < 5) {
@@ -72,7 +72,7 @@ export class SceneModel {
         const group = b.owner === "enemy" ? createEnemyBase() : createTownCenter();
         group.userData = { kind: "building", id: b.id };
         group.position.set(b.x, 0, b.z);
-        const health = healthBar(5, 11.4); group.add(health);
+        const health = healthBar(4, .1); health.position.z = -7; group.add(health);
         const selection = marker(4.8); group.add(selection);
         visual = { group, health, marker: selection }; this.buildings.set(b.id, visual); this.root.add(group);
       }
@@ -108,10 +108,10 @@ export class SceneModel {
     }
   }
   select(villagerIds: ReadonlySet<number>, buildingId: number | null): void {
-    for (const [id, v] of this.villagers) v.marker.visible = villagerIds.has(id);
-    for (const [id, b] of this.buildings) b.marker.visible = id === buildingId;
+    for (const [id, v] of this.villagers) { v.marker.visible = villagerIds.has(id); v.health.visible = v.marker.visible || v.health.userData.damaged; }
+    for (const [id, b] of this.buildings) { b.marker.visible = id === buildingId; b.health.visible = b.marker.visible || b.health.userData.damaged; }
   }
-  advance(seconds: number): void {
+  advance(seconds: number, reducedMotion = false): void {
     const delta = Math.max(0, seconds);
     this.tickAge = Math.min(1 / TICKS_PER_SECOND, this.tickAge + delta);
     const visualTick = this.tick + this.tickAge * TICKS_PER_SECOND;
@@ -130,13 +130,14 @@ export class SceneModel {
         visual.walkOffset *= landing; visual.walkLift *= landing;
         visual.walkDistance = Math.ceil(visual.walkDistance);
       }
+      if (reducedMotion) { visual.walkOffset = 0; visual.walkLift = 0; }
       const base: GroundPoint = { x: visual.position.x, z: visual.position.z };
-      const pose = traveled > .0001 ? { x: 0, z: 0, lift: 0 } : unitPose(base, visualTick, id, visual.action);
+      const pose = reducedMotion || traveled > .0001 ? { x: 0, z: 0, lift: 0 } : unitPose(base, visualTick, id, visual.action);
       visual.sprite.position.set(base.x + visual.walkDirection.x * visual.walkOffset + pose.x,
-        .04 + visual.walkLift + pose.lift,
-        base.z + visual.walkDirection.z * visual.walkOffset + pose.z);
+        .04,
+        base.z + visual.walkDirection.z * visual.walkOffset + pose.z - visual.walkLift * .18 - pose.lift);
       visual.marker.position.set(base.x, .08, base.z);
-      visual.health.position.set(visual.sprite.position.x, 1.85 + visual.walkLift + pose.lift, visual.sprite.position.z);
+      visual.health.position.set(visual.sprite.position.x, .1, visual.sprite.position.z - 1.85);
     }
   }
   dispose(): void { disposeGroup(this.root); this.resources.clear(); this.buildings.clear(); this.villagers.clear(); }

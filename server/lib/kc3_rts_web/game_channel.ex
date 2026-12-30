@@ -85,6 +85,10 @@ defmodule KC3RTSWeb.GameChannel do
   defp parse_command(%{"type" => "stop", "villager_ids" => ids}) when is_list(ids),
     do: {:ok, %{type: :stop, villager_ids: ids}}
 
+  defp parse_command(%{"type" => "autonomy", "villager_ids" => ids, "enabled" => enabled})
+       when is_list(ids) and is_boolean(enabled),
+       do: {:ok, %{type: :autonomy, villager_ids: ids, enabled: enabled}}
+
   defp parse_command(%{"type" => "build", "villager_ids" => ids, "x" => x, "z" => z})
        when is_list(ids) and is_number(x) and is_number(z),
        do: {:ok, %{type: :build, villager_ids: ids, x: x, z: z}}
@@ -105,5 +109,6 @@ defmodule KC3RTSWeb.GameChannel do
   defp parse_order(%{"kind" => "gather", "id" => id}) when is_integer(id), do: {:gather, id}
   defp parse_order(%{"kind" => "build", "id" => id}) when is_integer(id), do: {:build, id}
   defp parse_order(%{"kind" => "attack", "id" => id}) when is_integer(id), do: {:attack, id}
+  defp parse_order(%{"kind" => "deliver", "id" => id}) when is_integer(id), do: {:deliver, id}
   defp parse_order(_), do: :error
 end

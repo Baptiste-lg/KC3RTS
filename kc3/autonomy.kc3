@@ -1,0 +1,66 @@
+# Optional worker decisions. No purchases, resource grants or hidden random state.
+# Integer resource scores and first-in-list ties match docs/BALANCE_V1.md.
+defmodule RTSAuto do
+  def get = fn (map, key) { access(map, [key]) }
+  def squared = fn (a, b) {
+    dx = (F64) RTSAuto.get(a, "x") - (F64) RTSAuto.get(b, "x")
+    dz = (F64) RTSAuto.get(a, "z") - (F64) RTSAuto.get(b, "z")
+    dx * dx + dz * dz
+  }
+  def assigned = fn (units, kind, id) {
+    List.length(List.filter(units, fn (v) {
+      order = RTSAuto.get(v, "order")
+      if RTSAuto.get(v, "hp") > 0 && RTSAuto.get(order, "kind") == kind &&
+         RTSAuto.get(order, "id") == id do v else false end
+    }))
+  }
+  def choose = fn (ranked, kind) {
+    best = (F64) 1000000000000
+    order = void
+    while ranked != [] do
+      {score, id} = List.first(ranked)
+      if score >= 0 && score < best do
+        best = ^ score
+        order = %{"kind" => kind, "id" => id}
+      end
+      ranked = List.next(ranked)
+    end
+    order
+  }
+  def order = fn (state, v) {
+    units = RTSAuto.get(state, "villagers")
+    if RTSAuto.get(v, "cargo") > 0 do
+      center = RTSGame.nearest_center(v, RTSAuto.get(state, "buildings"))
+      if center do %{"kind" => "deliver", "id" => RTSAuto.get(center, "id")} else void end
+    else
+      sites = List.map(RTSAuto.get(state, "buildings"), fn (b) {
+        eligible = RTSAuto.get(b, "owner") == "player" && RTSAuto.get(b, "hp") > 0 &&
+          RTSAuto.get(b, "progress") < 100 && RTSAuto.assigned(units, "build", RTSAuto.get(b, "id")) < 3
+        score = if eligible do RTSAuto.squared(v, b) else (F64) -1 end
+        {score, RTSAuto.get(b, "id")}
+      })
+      building = RTSAuto.choose(sites, "build")
+      if building != void do building else
+        stock = RTSAuto.get(state, "stockpile")
+        ranked = List.map(RTSAuto.get(state, "resources"), fn (r) {
+          score = (F64) -1
+          if RTSAuto.get(r, "amount") > 0 do
+            kind = RTSAuto.get(r, "kind")
+            target = if kind == "wood" do (F64) 60 else (F64) 30 end
+            score = RTSUnits.floor((F64) RTSAuto.get(stock, kind) * (F64) 100 / target) +
+                    RTSUnits.floor(RTSAuto.squared(v, r) / (F64) 10) +
+                    (F64) RTSAuto.assigned(units, "gather", RTSAuto.get(r, "id")) * (F64) 12
+          end
+          {score, RTSAuto.get(r, "id")}
+        })
+        RTSAuto.choose(ranked, "gather")
+      end
+    end
+  }
+  def assign = fn (state, v) {
+    if RTSAuto.get(v, "autonomous") && RTSAuto.get(v, "order") == void &&
+       (RTSAuto.get(state, "tick") + RTSAuto.get(v, "id")) mod 10 == 0 do
+      Map.put(v, "order", RTSAuto.order(state, v))
+    else v end
+  }
+end

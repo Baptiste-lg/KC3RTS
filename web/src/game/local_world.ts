@@ -1,5 +1,6 @@
 import type { Building, GameCommand, GroundPoint, ResourceNode, Villager, WorldSnapshot } from "./protocol";
-import { ATTACK_RANGE, DEFAULT_ATTACK_INTERVAL_TICKS, GATHER_INTERVAL_TICKS, UNIT_HITBOX_RADIUS, gatherRange } from "./action_rules";
+import { RECRUIT_COST, TOWN_CENTER_COST, ATTACK_RANGE, DEFAULT_ATTACK_INTERVAL_TICKS, GATHER_INTERVAL_TICKS, UNIT_HITBOX_RADIUS, gatherRange } from "./action_rules";
+import { autonomousOrder } from "./autonomy";
 import { generateMap } from "./map_generation";
 
 const MOD = 2_147_483_647;
@@ -9,7 +10,7 @@ const COLLISION_CELL_SIZE = 1.8;
 const DIAGONAL = 0.7071067811865476;
 const SPAWN_DIRECTIONS = [[0, 1], [DIAGONAL, DIAGONAL], [1, 0], [DIAGONAL, -DIAGONAL], [0, -1], [-DIAGONAL, -DIAGONAL], [-1, 0], [-DIAGONAL, DIAGONAL]];
 const CAPACITY = 5;
-const COST = { villager: { wood: 5, gold: 5 }, center: { wood: 25, stone: 15 } };
+const COST = { villager: RECRUIT_COST, center: TOWN_CENTER_COST };
 export interface LocalWorld extends WorldSnapshot { nextVillagerId: number; nextBuildingId: number }
 export type CommandResult = { ok: true; world: LocalWorld } | { ok: false; reason: string };
 const distance = (a: GroundPoint, b: GroundPoint): number => Math.sqrt((a.x - b.x) ** 2 + (a.z - b.z) ** 2);
@@ -28,7 +29,7 @@ function spawn(world: LocalWorld, building: Building): LocalWorld | null {
     const ringRadius = 3.4 + Math.floor(slot / 8) * 1.05;
     const point = { x: building.x + dx * ringRadius, z: building.z + dz * ringRadius };
     if (free(point, world.villagers, world.map_radius)) {
-      return { ...world, villagers: [...world.villagers, { id, ...point, hp: 30, max_hp: 30, attack_interval_ticks: DEFAULT_ATTACK_INTERVAL_TICKS, cargo: 0, cargo_kind: null, order: null }], nextVillagerId: id + 1 };
+      return { ...world, villagers: [...world.villagers, { id, ...point, hp: 30, max_hp: 30, attack_interval_ticks: DEFAULT_ATTACK_INTERVAL_TICKS, cargo: 0, cargo_kind: null, autonomous: false, order: null }], nextVillagerId: id + 1 };
     }
   }
   return null;
@@ -36,7 +37,7 @@ function spawn(world: LocalWorld, building: Building): LocalWorld | null {
 export function createLocalWorld(seed = 12_345): LocalWorld {
   const mapSeed = Number.isSafeInteger(seed) ? Math.abs(seed) % (MOD - 1) || 1 : 12_345;
   const { enemy, resources } = generateMap(mapSeed);
-  let world: LocalWorld = { protocol_version: 3, seed: mapSeed, tick: 0, map_radius: 52, stockpile: { wood: 30, stone: 15, gold: 20 }, resources,
+  let world: LocalWorld = { protocol_version: 4, seed: mapSeed, tick: 0, map_radius: 52, stockpile: { wood: 30, stone: 15, gold: 20 }, resources,
     buildings: [{ id: 1, owner: "player", x: 0, z: 0, hp: 350, max_hp: 350, progress: 100 }, enemy], villagers: [], outcome: "playing", nextVillagerId: 1, nextBuildingId: 3 };
   for (let i = 0; i < 3; i += 1) world = spawn(world, world.buildings[0])!;
   return world;
@@ -49,14 +50,18 @@ export function applyLocalCommand(world: LocalWorld, command: GameCommand): Comm
     if (world.stockpile.wood < COST.villager.wood || world.stockpile.gold < COST.villager.gold) return { ok: false, reason: "insufficient_resources" };
     const recruited = spawn(world, building);
     if (!recruited) return { ok: false, reason: "no_spawn_space" };
-    return { ok: true, world: { ...recruited, stockpile: { ...recruited.stockpile, wood: recruited.stockpile.wood - 5, gold: recruited.stockpile.gold - 5 } } };
+    return { ok: true, world: { ...recruited, stockpile: { ...recruited.stockpile, wood: recruited.stockpile.wood - COST.villager.wood, gold: recruited.stockpile.gold - COST.villager.gold } } };
   }
   if (!Array.isArray(command.villager_ids) || command.villager_ids.length === 0 || command.villager_ids.length > 100 || !command.villager_ids.every((id) => Number.isSafeInteger(id) && id > 0)) return { ok: false, reason: "invalid_selection" };
   const ids = new Set(command.villager_ids);
   const livingIds = new Set(world.villagers.filter((v) => v.hp > 0).map((v) => v.id));
   if (ids.size !== command.villager_ids.length || !command.villager_ids.every((id) => livingIds.has(id))) return { ok: false, reason: "invalid_selection" };
+  if (command.type === "autonomy") {
+    if (typeof command.enabled !== "boolean") return { ok: false, reason: "invalid_command" };
+    return { ok: true, world: { ...world, villagers: world.villagers.map((v) => ids.has(v.id) ? { ...v, autonomous: command.enabled, order: null } : v) } };
+  }
   if (command.type === "stop") {
-    return { ok: true, world: { ...world, villagers: world.villagers.map((v) => ids.has(v.id) ? { ...v, order: null } : v) } };
+    return { ok: true, world: { ...world, villagers: world.villagers.map((v) => ids.has(v.id) ? { ...v, autonomous: false, order: null } : v) } };
   }
   if (command.type === "build") {
     const p = { x: command.x, z: command.z };
@@ -64,16 +69,17 @@ export function applyLocalCommand(world: LocalWorld, command: GameCommand): Comm
     if (world.stockpile.wood < COST.center.wood || world.stockpile.stone < COST.center.stone) return { ok: false, reason: "insufficient_resources" };
     const id = world.nextBuildingId;
     const building: Building = { id, owner: "player", ...p, hp: 1, max_hp: 350, progress: 0 };
-    return { ok: true, world: { ...world, stockpile: { ...world.stockpile, wood: world.stockpile.wood - 25, stone: world.stockpile.stone - 15 }, buildings: [...world.buildings, building], villagers: world.villagers.map((v) => ids.has(v.id) ? { ...v, order: { kind: "build", id } } : v), nextBuildingId: id + 1 } };
+    return { ok: true, world: { ...world, stockpile: { ...world.stockpile, wood: world.stockpile.wood - COST.center.wood, stone: world.stockpile.stone - COST.center.stone }, buildings: [...world.buildings, building], villagers: world.villagers.map((v) => ids.has(v.id) ? { ...v, autonomous: false, order: { kind: "build", id } } : v), nextBuildingId: id + 1 } };
   }
   const order = command.order;
   if (!order || typeof order !== "object") return { ok: false, reason: "invalid_target" };
   if (order.kind === "move" && !inside(order, world.map_radius)) return { ok: false, reason: "invalid_location" };
   if (order.kind === "gather" && !world.resources.some((r) => r.id === order.id && r.amount > 0)) return { ok: false, reason: "invalid_target" };
   if (order.kind === "build" && !world.buildings.some((b) => b.id === order.id && b.owner === "player" && b.progress < 100)) return { ok: false, reason: "invalid_target" };
+  if (order.kind === "deliver" && !world.buildings.some((b) => b.id === order.id && b.owner === "player" && b.hp > 0 && b.progress === 100)) return { ok: false, reason: "invalid_target" };
   if (order.kind === "attack" && !world.buildings.some((b) => b.id === order.id && b.owner === "enemy" && b.hp > 0)) return { ok: false, reason: "invalid_target" };
-  if (!["move", "gather", "build", "attack"].includes(order.kind)) return { ok: false, reason: "invalid_target" };
-  return { ok: true, world: { ...world, villagers: world.villagers.map((v) => ids.has(v.id) ? { ...v, order } : v) } };
+  if (!["move", "gather", "build", "attack", "deliver"].includes(order.kind)) return { ok: false, reason: "invalid_target" };
+  return { ok: true, world: { ...world, villagers: world.villagers.map((v) => ids.has(v.id) ? { ...v, autonomous: false, order } : v) } };
 }
 function move(v: Villager, p: GroundPoint, range: number, blockers: Villager[], radius: number): Villager {
   const d = distance(v, p);
@@ -142,6 +148,7 @@ function once(world: LocalWorld): LocalWorld {
       }
       positions.set(updated.id, updated); return updated;
     };
+    v.order = autonomousOrder({ ...world, tick, resources, buildings, stockpile, villagers: [...positions.values()] }, v);
     const order = v.order;
     if (!order) return finish(v);
     const blockers = nearby(v, v.id, positions, cells);
@@ -151,15 +158,23 @@ function once(world: LocalWorld): LocalWorld {
       if (distance(v, order) < 0.1 || sharedGoal && distance(v, order) <= UNIT_SPACING * 2) v.order = null;
       return finish(v);
     }
+    if (order.kind === "deliver") {
+      if (v.cargo === 0) return finish({ ...v, order: null });
+      const center = nearestCenter(v, buildings);
+      if (!center) return finish(v);
+      if (distance(v, center) > 3.5 + 1e-8) return finish(move(v, center, 3.5, blockers, world.map_radius));
+      stockpile[v.cargo_kind!] += v.cargo;
+      return finish({ ...v, cargo: 0, cargo_kind: null, order: null });
+    }
     if (order.kind === "gather") {
       const r = resources.find((n) => n.id === order.id);
       const center = nearestCenter(v, buildings);
       if (!r || r.amount <= 0 && v.cargo === 0) return finish({ ...v, order: null });
       if (v.cargo >= CAPACITY || r.amount <= 0 || v.cargo > 0 && v.cargo_kind !== r.kind) {
         if (!center) return finish(v);
-        if (distance(v, center) > 3.5) return finish(move(v, center, 3.5, blockers, world.map_radius));
+        if (distance(v, center) > 3.5 + 1e-8) return finish(move(v, center, 3.5, blockers, world.map_radius));
         stockpile[v.cargo_kind!] += v.cargo; v.cargo = 0; v.cargo_kind = null;
-        if (r.amount <= 0) v.order = null;
+        if (r.amount <= 0 || v.autonomous) v.order = null;
         return finish(v);
       }
       if (distance(v, r) > gatherRange(r.kind) + .01) return finish(move(v, r, gatherRange(r.kind), blockers, world.map_radius));
@@ -170,7 +185,7 @@ function once(world: LocalWorld): LocalWorld {
     if (!b || b.hp <= 0) return finish({ ...v, order: null });
     if (order.kind === "build") {
       if (b.progress >= 100) return finish({ ...v, order: null });
-      if (distance(v, b) > 3.5) return finish(move(v, b, 3.5, blockers, world.map_radius));
+      if (distance(v, b) > 3.5 + 1e-8) return finish(move(v, b, 3.5, blockers, world.map_radius));
       const site = mutableBuilding(b.id);
       site.progress = Math.min(100, site.progress + 1); site.hp = Math.max(1, Math.round(site.max_hp * site.progress / 100));
       return finish(v);

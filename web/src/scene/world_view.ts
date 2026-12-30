@@ -1,11 +1,11 @@
 import { Color, DoubleSide, MathUtils, Mesh, MeshBasicMaterial, Plane, PlaneGeometry, Raycaster, RingGeometry, Scene, Vector2, Vector3, WebGLRenderer } from "three";
 import type { GroundPoint, WorldSnapshot } from "../game/protocol";
-import { createIsometricCamera, resizeIsometricCamera } from "./camera";
+import { createWorldCamera, resizeWorldCamera } from "./camera";
 import { SceneModel } from "./scene_model";
 
 const CAMERA_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"]);
 export type MapHit = { kind: "villager" | "resource" | "building"; id: number } | { kind: "ground"; point: GroundPoint };
-export interface MapActions { select(hit: MapHit, additive: boolean): void; order(hit: MapHit): boolean; selectArea(ids: number[], additive: boolean): void; place(point: GroundPoint): void; isPlacing(): boolean }
+export interface MapActions { select(hit: MapHit, additive: boolean): void; order(hit: MapHit): boolean; selectArea(ids: number[], additive: boolean): void; place(point: GroundPoint): void; isPlacing(): boolean; cameraChanged?(): void; contextLost?(): void; contextRestored?(): void }
 export class WorldView {
   private readonly scene = new Scene(); private readonly model: SceneModel; private readonly camera; private readonly renderer: WebGLRenderer;
   private readonly cameraOrigin: Vector3; private readonly pan = new Vector3(); private readonly keys = new Set<string>();
@@ -17,37 +17,57 @@ export class WorldView {
   private readonly orderMarker = new Mesh(new RingGeometry(1.0, 1.22, 24), this.orderMaterial);
   private orderTime = 0;
   private readonly edgePan = { x: 0, y: 0 };
-  private pointer: { x: number; y: number; startX: number; startY: number; id: number; button: number } | null = null;
+  private pointer: { x: number; y: number; startX: number; startY: number; id: number; button: number; touch: boolean } | null = null;
   private frame = 0; private lastFrame = 0; private lastRender = 0; private snapshot: WorldSnapshot;
   private lastRenderMs = 0;
-  private readonly lowQuality = new URLSearchParams(window.location.search).get("quality") === "low";
+  private interactionEnabled = true;
+  private paused = false;
+  private readonly reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  private contextUnavailable = false;
+  private lowQuality = new URLSearchParams(window.location.search).get("quality") === "low";
   constructor(private readonly mount: HTMLElement, snapshot: WorldSnapshot, private readonly actions: MapActions) {
     this.snapshot = snapshot; this.mapRadius = snapshot.map_radius; this.model = new SceneModel(snapshot);
-    this.camera = createIsometricCamera(1, snapshot.map_radius); this.cameraOrigin = this.camera.position.clone();
+    this.camera = createWorldCamera(1, snapshot.map_radius); this.cameraOrigin = this.camera.position.clone();
     this.renderer = new WebGLRenderer({ antialias: !this.lowQuality, powerPreference: "high-performance" });
     this.renderer.setPixelRatio(this.lowQuality ? .65 : Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.domElement.setAttribute("aria-label", "Interactive RTS map"); this.mount.appendChild(this.renderer.domElement);
     this.selectionBox.className = "selection-box"; this.selectionBox.hidden = true; this.mount.appendChild(this.selectionBox);
-    this.scene.background = new Color(0x274d39); this.scene.add(this.model.root);
+    this.scene.background = new Color(0x225b83); this.scene.add(this.model.root);
     this.placementGhost.rotation.x = -Math.PI / 2; this.placementGhost.position.y = .12; this.placementGhost.visible = false; this.scene.add(this.placementGhost);
     this.orderMarker.rotation.x = -Math.PI / 2; this.orderMarker.position.y = .14; this.orderMarker.renderOrder = 100;
     this.orderMarker.visible = false; this.scene.add(this.orderMarker);
+    window.addEventListener("blur", this.clearInput);
     window.addEventListener("resize", this.resize); window.addEventListener("keydown", this.keyDown); window.addEventListener("keyup", this.keyUp);
     const canvas = this.renderer.domElement;
     canvas.addEventListener("pointerdown", this.pointerDown); canvas.addEventListener("pointermove", this.pointerMove); canvas.addEventListener("pointerleave", this.pointerLeave);
-    canvas.addEventListener("pointerup", this.pointerUp); canvas.addEventListener("pointercancel", this.pointerUp);
+    canvas.addEventListener("pointerup", this.pointerUp); canvas.addEventListener("pointercancel", this.clearInput);
     canvas.addEventListener("contextmenu", this.contextMenu); canvas.addEventListener("dblclick", this.doubleClick); canvas.addEventListener("wheel", this.wheel, { passive: false });
+    canvas.addEventListener("webglcontextlost", this.contextLost); canvas.addEventListener("webglcontextrestored", this.contextRestored);
     this.resize(); this.frame = requestAnimationFrame(this.animate);
   }
   update(snapshot: WorldSnapshot): void { this.snapshot = snapshot; this.model.update(snapshot); }
   select(ids: ReadonlySet<number>, buildingId: number | null): void { this.model.select(ids, buildingId); }
   setPlacing(active: boolean): void { this.renderer.domElement.classList.toggle("placing", active); if (!active) this.placementGhost.visible = false; }
+  setOrdering(active: boolean): void { this.renderer.domElement.classList.toggle("ordering", active); }
+  setInteractionEnabled(enabled: boolean): void { this.interactionEnabled = enabled; if (!enabled) this.clearInput(); }
+  setPaused(paused: boolean): void { this.paused = paused; this.lastFrame = 0; }
+  setQuality(low: boolean): void {
+    this.lowQuality = low;
+    this.renderer.setPixelRatio(low ? .65 : Math.min(window.devicePixelRatio || 1, 1.5));
+    this.resize();
+  }
+  zoomBy(factor: number): void {
+    if (!Number.isFinite(factor) || factor <= 0) return;
+    this.camera.zoom = MathUtils.clamp(this.camera.zoom * factor, .7, 2.4);
+    this.camera.updateProjectionMatrix(); this.actions.cameraChanged?.();
+  }
   focus(point: GroundPoint): void {
     const bound = this.mapRadius - 6;
     this.pan.x = MathUtils.clamp(point.x, -bound, bound);
     this.pan.z = MathUtils.clamp(point.z, -bound, bound);
     this.camera.position.copy(this.cameraOrigin).add(this.pan);
     this.camera.lookAt(this.pan);
+    this.camera.updateMatrixWorld(); this.actions.cameraChanged?.();
   }
   getFocus(): GroundPoint { return { x: this.pan.x, z: this.pan.z }; }
   getRenderInfo(): { drawCalls: number; triangles: number; textures: number; geometries: number; renderCpuMs: number } {
@@ -69,17 +89,32 @@ export class WorldView {
   }
 
   dispose(): void {
+    this.clearInput(); window.removeEventListener("blur", this.clearInput);
     cancelAnimationFrame(this.frame); window.removeEventListener("resize", this.resize); window.removeEventListener("keydown", this.keyDown); window.removeEventListener("keyup", this.keyUp);
     const c = this.renderer.domElement; c.removeEventListener("pointerdown", this.pointerDown); c.removeEventListener("pointermove", this.pointerMove);
-    c.removeEventListener("pointerup", this.pointerUp); c.removeEventListener("pointercancel", this.pointerUp); c.removeEventListener("pointerleave", this.pointerLeave); c.removeEventListener("contextmenu", this.contextMenu); c.removeEventListener("dblclick", this.doubleClick); c.removeEventListener("wheel", this.wheel);
+    c.removeEventListener("pointerup", this.pointerUp); c.removeEventListener("pointercancel", this.clearInput); c.removeEventListener("pointerleave", this.pointerLeave); c.removeEventListener("contextmenu", this.contextMenu); c.removeEventListener("dblclick", this.doubleClick); c.removeEventListener("wheel", this.wheel);
+    c.removeEventListener("webglcontextlost", this.contextLost); c.removeEventListener("webglcontextrestored", this.contextRestored);
     this.model.dispose(); this.placementGhost.geometry.dispose(); this.placementMaterial.dispose(); this.orderMarker.geometry.dispose(); this.orderMaterial.dispose(); this.renderer.dispose(); c.remove(); this.selectionBox.remove();
   }
-  private readonly resize = (): void => { const width = Math.max(1, this.mount.clientWidth); const height = Math.max(1, this.mount.clientHeight); resizeIsometricCamera(this.camera, width / height); this.renderer.setSize(width, height, false); };
-  private readonly keyDown = (e: KeyboardEvent): void => { if (CAMERA_KEYS.has(e.code)) { e.preventDefault(); this.keys.add(e.code); } };
+  private readonly resize = (): void => { const width = Math.max(1, this.mount.clientWidth); const height = Math.max(1, this.mount.clientHeight); resizeWorldCamera(this.camera, width / height); this.renderer.setSize(width, height, false); this.actions.cameraChanged?.(); };
+  private readonly keyDown = (e: KeyboardEvent): void => { if (!this.interactionEnabled || e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof Element && e.target.closest("input, select, textarea, [contenteditable=true], #minimap"))) return; if (CAMERA_KEYS.has(e.code)) { e.preventDefault(); this.keys.add(e.code); } };
   private readonly keyUp = (e: KeyboardEvent): void => { this.keys.delete(e.code); };
+  private readonly clearInput = (): void => {
+    this.keys.clear(); this.edgePan.x = 0; this.edgePan.y = 0;
+    if (this.pointer && this.renderer.domElement.hasPointerCapture(this.pointer.id)) this.renderer.domElement.releasePointerCapture(this.pointer.id);
+    this.pointer = null; this.selectionBox.hidden = true;
+    this.renderer.domElement.classList.remove("dragging");
+  };
+  private readonly contextLost = (event: Event): void => {
+    event.preventDefault(); this.contextUnavailable = true; this.clearInput(); this.actions.contextLost?.();
+  };
+  private readonly contextRestored = (): void => {
+    this.contextUnavailable = false; this.lastFrame = 0; this.actions.contextRestored?.();
+  };
   private readonly contextMenu = (e: MouseEvent): void => { e.preventDefault(); };
   private readonly pointerLeave = (): void => { this.edgePan.x = 0; this.edgePan.y = 0; };
   private readonly doubleClick = (e: MouseEvent): void => {
+    if (!this.interactionEnabled) return;
     const hit = this.hit(e.clientX, e.clientY, true);
     if (hit?.kind !== "villager") return;
     const ids = this.snapshot.villagers.filter((v) => {
@@ -146,16 +181,17 @@ export class WorldView {
     const point = this.ground(x, y); return point ? { kind: "ground", point } : null;
   }
   private readonly pointerDown = (e: PointerEvent): void => {
+    if (!this.interactionEnabled || (this.pointer && this.pointer.id !== e.pointerId)) return;
     e.preventDefault();
     if (e.button === 2) {
       const hit = this.hit(e.clientX, e.clientY);
       if (hit) this.issueOrder(hit);
       return;
     }
-    this.pointer = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, id: e.pointerId, button: e.button };
+    this.pointer = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, id: e.pointerId, button: e.button, touch: e.pointerType === "touch" };
     this.renderer.domElement.setPointerCapture(e.pointerId);
   };
-  private issueOrder(hit: MapHit): void {
+  issueOrder(hit: MapHit): void {
     if (!this.actions.order(hit)) return;
     const target = hit.kind === "ground" ? hit.point : hit.kind === "resource" ? this.snapshot.resources.find((r) => r.id === hit.id) : this.snapshot.buildings.find((b) => b.id === hit.id);
     if (!target) return;
@@ -164,21 +200,22 @@ export class WorldView {
     this.orderTime = performance.now(); this.orderMarker.visible = true;
   }
   private readonly pointerMove = (e: PointerEvent): void => {
+    if (!this.interactionEnabled) return;
     const rect = this.renderer.domElement.getBoundingClientRect();
-    this.edgePan.x = e.clientX < rect.left + 24 ? -1 : e.clientX > rect.right - 24 ? 1 : 0;
-    this.edgePan.y = e.clientY < rect.top + 24 ? 1 : e.clientY > rect.bottom - 24 ? -1 : 0;
+    this.edgePan.x = e.pointerType === "touch" ? 0 : e.clientX < rect.left + 24 ? -1 : e.clientX > rect.right - 24 ? 1 : 0;
+    this.edgePan.y = e.pointerType === "touch" ? 0 : e.clientY < rect.top + 24 ? 1 : e.clientY > rect.bottom - 24 ? -1 : 0;
     if (this.actions.isPlacing()) {
       const point = this.ground(e.clientX, e.clientY);
       this.placementGhost.visible = point !== null;
       if (point) { this.placementGhost.position.set(point.x, .12, point.z); this.placementMaterial.color.set(this.validBuildSite(point) ? 0x70df83 : 0xee6d60); }
     }
     if (!this.pointer || this.pointer.id !== e.pointerId) return;
-    if (this.pointer.button === 1) {
+    if (this.pointer.button === 1 || (this.pointer.touch && Math.hypot(e.clientX - this.pointer.startX, e.clientY - this.pointer.startY) > 8)) {
       const dx = e.clientX - this.pointer.x; const dy = e.clientY - this.pointer.y;
       const scale = (this.camera.top - this.camera.bottom) / (this.mount.clientHeight * this.camera.zoom);
       this.movePan(-dx * scale, dy * scale); this.renderer.domElement.classList.add("dragging");
     }
-    if (this.pointer.button === 0 && Math.hypot(e.clientX - this.pointer.startX, e.clientY - this.pointer.startY) > 8) {
+    if (!this.pointer.touch && this.pointer.button === 0 && Math.hypot(e.clientX - this.pointer.startX, e.clientY - this.pointer.startY) > 8) {
       const rect = this.mount.getBoundingClientRect();
       this.selectionBox.hidden = false;
       this.selectionBox.style.left = `${Math.min(this.pointer.startX, e.clientX) - rect.left}px`;
@@ -193,7 +230,7 @@ export class WorldView {
     const start = this.pointer; this.pointer = null; this.selectionBox.hidden = true; this.renderer.domElement.classList.remove("dragging");
     if (this.renderer.domElement.hasPointerCapture(e.pointerId)) this.renderer.domElement.releasePointerCapture(e.pointerId);
     const dragged = Math.hypot(e.clientX - start.startX, e.clientY - start.startY) > 8;
-    if (start.button === 1) return;
+    if (start.button === 1 || (start.touch && dragged)) return;
     if (dragged) {
       const left = Math.min(start.startX, e.clientX), right = Math.max(start.startX, e.clientX);
       const top = Math.min(start.startY, e.clientY), bottom = Math.max(start.startY, e.clientY);
@@ -205,10 +242,12 @@ export class WorldView {
       this.actions.selectArea(ids, e.shiftKey); return;
     }
     const hit = this.hit(e.clientX, e.clientY, true); if (!hit) return;
-    if (this.actions.isPlacing() && hit.kind === "ground") this.actions.place(hit.point);
-    else this.actions.select(hit, e.shiftKey);
+    if (this.actions.isPlacing()) {
+      const point = this.ground(e.clientX, e.clientY);
+      if (point) this.actions.place(point);
+    } else this.actions.select(hit, e.shiftKey);
   };
-  private readonly wheel = (e: WheelEvent): void => { e.preventDefault(); this.camera.zoom = MathUtils.clamp(this.camera.zoom * Math.exp(-e.deltaY * .001), .7, 2.4); this.camera.updateProjectionMatrix(); };
+  private readonly wheel = (e: WheelEvent): void => { if (!this.interactionEnabled) return; e.preventDefault(); this.zoomBy(Math.exp(-e.deltaY * .001)); };
   private movePan(horizontal: number, vertical: number): void {
     const right = new Vector3(1, 0, 0).applyQuaternion(this.camera.quaternion), up = new Vector3(0, 1, 0).applyQuaternion(this.camera.quaternion);
     this.focus({ x: this.pan.x + horizontal * right.x + vertical * up.x, z: this.pan.z + horizontal * right.z + vertical * up.z });
@@ -224,8 +263,8 @@ export class WorldView {
       this.orderMaterial.opacity = .9 * (1 - progress);
       if (progress >= 1) this.orderMarker.visible = false;
     }
-    this.model.advance(delta);
-    if (!this.lowQuality || time - this.lastRender >= 100) {
+    if (!this.paused && !this.contextUnavailable) this.model.advance(delta, this.reducedMotion.matches);
+    if (!this.contextUnavailable && (!this.lowQuality || time - this.lastRender >= 100)) {
       const start = performance.now();
       this.renderer.render(this.scene, this.camera);
       this.lastRenderMs = performance.now() - start;

@@ -12,6 +12,7 @@ import {
 } from "three";
 import type { ResourceNode } from "../game/protocol";
 import { generateVillagerPixels } from "./villager_pixels";
+import { terrainAt, terrainHash, TERRAIN_COLORS } from "./terrain";
 import type { UnitFacing } from "./unit_facing";
 
 type Ink = readonly [number, number, number, number?];
@@ -75,69 +76,68 @@ function sprite(art: PixelArt, width: number, height: number): Sprite {
   return result;
 }
 
-export function createGround(radius: number): Group {
+export function createGround(radius: number, seed = 1): Group {
   const group = new Group(); group.name = "ground";
+  const extent = radius + 24;
   const surroundings = new Mesh(new PlaneGeometry(radius * 12, radius * 12),
-    new MeshBasicMaterial({ color: 0x274d39, side: DoubleSide }));
+    new MeshBasicMaterial({ color: 0x225b83, side: DoubleSide }));
   surroundings.rotation.x = -Math.PI / 2; surroundings.position.y = -.02; group.add(surroundings);
-
-  const size = 256;
+  const size = 456;
   const art = new PixelArt(size, size);
-  const grass: Ink[] = [[83, 146, 89], [90, 153, 88], [76, 136, 84], [98, 158, 94], [107, 163, 93]];
-  for (let y = 0; y < size; y += 4) {
-    for (let x = 0; x < size; x += 4) {
-      const h = hash(x >> 2, y >> 2);
-      const edge = x < 8 || y < 8 || x >= size - 8 || y >= size - 8;
-      const path = Math.abs(x - size / 2 - Math.sin(y * .04) * 7) < 7 && y > size / 2 + 4 && y < size / 2 + 62;
-      const color = edge ? [50, 103, 70] as Ink : path ? [147, 121, 78] as Ink : grass[h % grass.length];
-      art.rect(x, y, 4, 4, color);
-      if (!edge && !path && h % 7 === 0) {
-        art.rect(x + 1, y + 1, 1, 2, [52, 118, 63]);
-        art.pixel(x + 2, y, [143, 177, 105]);
-      }
-      if (!edge && h % 43 === 0) art.rect(x + 1, y + 2, 2, 1, [219, 191, 123]);
-    }
+  for (let y = 0; y < size; y += 3) for (let x = 0; x < size; x += 3) {
+    const wx = (x / size * 2 - 1) * extent, wz = (y / size * 2 - 1) * extent;
+    const kind = terrainAt(wx, wz, radius, seed);
+    const h = terrainHash(x / 3, y / 3, seed);
+    const color = TERRAIN_COLORS[kind];
+    const tint = h % 5 - 2;
+    art.rect(x, y, 3, 3, [color[0] + tint, color[1] + tint, color[2] + tint]);
+    if (["grass", "meadow", "scrub"].includes(kind)) {
+      const village = wx * wx / 26 + wz * wz / 16 < 1;
+      const path = (Math.abs(wz - wx) < .7 && wx > 0 && wx < 13) ||
+        (Math.abs(wz + wx * .86) < .65 && wx > -14 && wx < 14);
+      if (village || path) art.rect(x, y, 3, 3, h % 3 ? [173, 157, 105] : [179, 163, 111]);
+      else if (h % 17 === 0) {
+        art.pixel(x + 1, y + 1, [color[0] - 18, color[1] - 12, color[2] - 10]);
+        art.pixel(x + 2, y, [color[0] + 18, color[1] + 13, color[2] + 8]);
+      } else if (h % 139 === 0) art.pixel(x + 1, y + 2, [223, 208, 135]);
+    } else if (kind === "water" && h % 31 === 0) art.rect(x, y + 1, 2, 1, [75, 156, 185]);
   }
-  const surface = new Mesh(new PlaneGeometry(radius * 2, radius * 2),
+  const surface = new Mesh(new PlaneGeometry(extent * 2, extent * 2),
     new MeshBasicMaterial({ map: art.texture(), side: DoubleSide }));
-  surface.rotation.x = -Math.PI / 2; surface.position.y = 0; group.add(surface);
+  surface.rotation.x = -Math.PI / 2; group.add(surface);
   return group;
 }
 
 function buildingArt(enemy: boolean): PixelArt {
-  const art = new PixelArt(64, 80);
-  const roof = enemy ? [161, 68, 65] as Ink : [167, 103, 65] as Ink;
-  const roofShade = enemy ? [110, 49, 54] as Ink : [114, 69, 55] as Ink;
-  const wall = enemy ? [128, 110, 106] as Ink : [177, 167, 129] as Ink;
-  art.ellipse(32, 72, 27, 6, [43, 67, 51, 110]);
-  art.rect(10, 67, 45, 5, outline); art.rect(12, 67, 41, 3, [98, 106, 86]);
-  art.polygon([[12, 34], [32, 43], [54, 34], [54, 67], [12, 67]], outline);
-  art.polygon([[15, 37], [32, 44], [51, 37], [51, 65], [15, 65]], wall);
-  art.polygon([[32, 44], [51, 37], [51, 65], [32, 65]], enemy ? [106, 91, 90] : [143, 128, 105]);
-  art.polygon([[6, 34], [27, 16], [56, 33], [32, 47]], outline);
-  art.polygon([[9, 33], [27, 19], [52, 33], [32, 43]], roof);
-  art.polygon([[32, 43], [52, 33], [56, 35], [33, 48]], roofShade);
-  for (let i = 0; i < 5; i += 1) {
-    art.rect(18 + i * 7, 27 + (i % 2) * 3, 3, 2, roofShade);
-    art.rect(19 + i * 6, 35 + (i % 2) * 2, 3, 2, [211, 149, 90]);
-  }
-  art.rect(20, 51, 8, 10, outline); art.rect(22, 53, 4, 6, [244, 199, 112]);
-  art.rect(39, 49, 9, 16, outline); art.rect(41, 51, 5, 14, enemy ? [64, 45, 51] : [83, 69, 52]);
-  art.pixel(44, 58, [240, 203, 106]);
-  art.rect(28, 13, 2, 8, outline);
-  art.polygon([[30, 12], [44, 15], [30, 20]], enemy ? [223, 91, 73] : [239, 205, 100]);
+  const art = new PixelArt(40, 40);
+  const roof: Ink = enemy ? [165, 70, 63] : [171, 110, 67];
+  const shade: Ink = enemy ? [119, 49, 49] : [124, 76, 51];
+  art.ellipse(20, 33, 17, 4, [43, 61, 40, 100]);
+  art.rect(5, 15, 30, 19, outline);
+  art.rect(7, 17, 26, 15, [205, 194, 150]);
+  art.rect(7, 27, 26, 5, [169, 155, 116]);
+  art.rect(4, 9, 32, 19, outline);
+  art.polygon([[6, 11], [33, 11], [33, 25], [6, 25]], roof);
+  art.rect(6, 19, 27, 6, shade);
+  art.rect(6, 10, 27, 2, [221, 161, 98]);
+  for (let y = 14; y < 25; y += 4) for (let x = 8; x < 32; x += 6) art.rect(x + y % 3, y, 4, 1, shade);
+  art.rect(17, 27, 6, 7, [79, 63, 46]);
+  art.rect(9, 28, 4, 3, [88, 108, 108]); art.rect(27, 28, 4, 3, [88, 108, 108]);
+  art.rect(28, 5, 4, 8, outline); art.rect(29, 6, 2, 6, [152, 144, 120]);
+  art.rect(5, 4, 1, 9, outline);
+  art.polygon([[6, 4], [15, 4], [12, 8], [6, 8]], enemy ? [236, 104, 76] : [244, 211, 105]);
   return art;
 }
 
 export function createTownCenter(): Group {
   const group = new Group(); group.name = "town-center";
-  group.add(sprite(buildingArt(false), 10, 12));
+  group.add(sprite(buildingArt(false), 6.8, 6.8));
   return group;
 }
 
 export function createEnemyBase(): Group {
   const group = new Group(); group.name = "enemy-base";
-  group.add(sprite(buildingArt(true), 10, 12));
+  group.add(sprite(buildingArt(true), 6.8, 6.8));
   return group;
 }
 
@@ -177,7 +177,7 @@ export function createResourceNode(node: ResourceNode): Group {
   const group = new Group(); group.name = `resource-${node.id}`;
   group.userData = { kind: "resource", id: node.id };
   group.position.set(node.x, 0, node.z);
-  group.add(node.kind === "wood" ? sprite(treeArt(node.id), 4.5, 6.8) : sprite(rockArt(node.kind === "gold"), 6.6, 6.6));
+  group.add(node.kind === "wood" ? sprite(treeArt(node.id), 3.4, 4.8) : sprite(rockArt(node.kind === "gold"), 4.8, 4.8));
   return group;
 }
 
@@ -185,7 +185,7 @@ export function createVillagerSprite(id: number, carrying: boolean, seed = 1, fa
   const pixels = generateVillagerPixels(id, carrying, seed, facing);
   const art = new PixelArt(pixels.width, pixels.height);
   art.data.set(pixels.data);
-  const result = sprite(art, 1.3, 1.95);
+  const result = sprite(art, 1.35, 1.8);
   result.name = `villager-${id}`;
   result.userData = { kind: "villager", id, facing };
   return result;

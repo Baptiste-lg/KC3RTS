@@ -33,10 +33,10 @@ describe("pixel art world objects", () => {
       expect(object.children[0]).toBeInstanceOf(Sprite);
       expect((object.children[0] as Sprite).material.map).toBeInstanceOf(CanvasTexture);
     }
-    expect((stone.children[0] as Sprite).scale.x).toBe(6.6);
-    expect((stone.children[0] as Sprite).scale.y).toBe(6.6);
-    expect((gold.children[0] as Sprite).scale.x).toBe(6.6);
-    expect((gold.children[0] as Sprite).scale.y).toBe(6.6);
+    expect((stone.children[0] as Sprite).scale.x).toBe(4.8);
+    expect((stone.children[0] as Sprite).scale.y).toBe(4.8);
+    expect((gold.children[0] as Sprite).scale.x).toBe(4.8);
+    expect((gold.children[0] as Sprite).scale.y).toBe(4.8);
     expect(wood.position.x).toBe(8);
     expect(wood.position.z).toBe(3);
     expect(painted).toHaveBeenCalledTimes(6);
@@ -49,8 +49,8 @@ describe("pixel art world objects", () => {
     expect(sprite).toBeInstanceOf(Sprite);
     expect(sprite.material.map).toBeInstanceOf(CanvasTexture);
     expect(sprite.center.y).toBe(0);
-    expect(sprite.scale.x).toBe(1.3);
-    expect(sprite.scale.y).toBe(1.95);
+    expect(sprite.scale.x).toBe(1.35);
+    expect(sprite.scale.y).toBe(1.8);
     expect(sprite.userData.facing).toBe("right");
     expect(painted).toHaveBeenCalledOnce();
   });

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-30",
+  "base_commit": "e5bebfe",
+  "working_tree": "KC3 canonical gameplay ruleset 3 continuation, uncommitted",
+  "kc3_revision": "4bdffa88b35a496ca0a856a9eb58486cf6e2029c",
+  "machine": {
+    "os": "OpenBSD 8.0",
+    "cpu": "Intel Core i5-10310U 1.70 GHz",
+    "logical_cpus": 8,
+    "physical_memory_bytes": 16903794688
+  },
+  "limits": "Two sequential local samples on a shared host, no other project KC3 probe running. Four BEAM schedulers. Full JSON replies, IPC and decoding included; not pure tick CPU time. Three real units and 118 resources. Active sample gathers 15 units but ends before delivery. No sustained or high-population capacity claim. RSS includes shared mappings.",
+  "runs": {
+    "idle": {
+      "otp": "28",
+      "elixir": "1.20.5",
+      "seed": 12345,
+      "sample_ticks": 50,
+      "workload": "idle",
+      "ruleset_version": 3,
+      "port_start_us": 841,
+      "new_match_round_trip_us": 2603146,
+      "tick_round_trip_p50_us": 85102,
+      "tick_round_trip_p95_us": 120429,
+      "snapshot_round_trip_us": 71801,
+      "snapshot_bytes": 9987,
+      "worker_rss_kib": 17292,
+      "resource_count": 118,
+      "unit_count": 3,
+      "final_stockpile": {
+        "gold": 20,
+        "stone": 15,
+        "wood": 30
+      },
+      "gathered_units": 0
+    },
+    "gather": {
+      "otp": "28",
+      "elixir": "1.20.5",
+      "seed": 12345,
+      "sample_ticks": 50,
+      "workload": "three_gatherers",
+      "ruleset_version": 3,
+      "port_start_us": 580,
+      "new_match_round_trip_us": 2891230,
+      "tick_round_trip_p50_us": 141127,
+      "tick_round_trip_p95_us": 193134,
+      "snapshot_round_trip_us": 56477,
+      "snapshot_bytes": 10086,
+      "worker_rss_kib": 17432,
+      "resource_count": 118,
+      "unit_count": 3,
+      "final_stockpile": {
+        "gold": 20,
+        "stone": 15,
+        "wood": 30
+      },
+      "gathered_units": 15
+    }
+  }
+}
